@@ -1,0 +1,23 @@
+{
+  "name": "noborder-talk",
+  "version": "1.0.0",
+  "description": "Trade messages in 52 languages without typing or machine translation: pick a sentence, fill in the numbers, send it in any chat app.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "homepage": "https://talk.nobordermarket.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devteam200ok/noborder-talk.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "npx wrangler@4 dev --port 8788",
+    "deploy": "npx wrangler@4 deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,1669 @@
+{
+ "version": "1.0.0",
+ "types": {
+  "qty": "number + unit (unit forms per plural category)",
+  "unit": "unit name",
+  "money": "amount + ISO currency, formatted with Intl.NumberFormat",
+  "percent": "number, formatted as a percent",
+  "date": "ISO date, formatted with Intl.DateTimeFormat",
+  "duration": "number + day|week|month, formatted with Intl.NumberFormat units",
+  "weight": "number + kilogram|gram|pound, Intl units",
+  "size": "length x width [x height] + centimeter|meter|inch",
+  "country": "ISO 3166 code, Intl.DisplayNames",
+  "currency": "ISO 4217 code, Intl.DisplayNames",
+  "color": "enum color",
+  "material": "enum material",
+  "incoterm": "enum incoterm",
+  "pay": "enum pay",
+  "ship": "enum ship",
+  "doc": "enum doc",
+  "text": "free text, not translated (tracking numbers, codes, names)"
+ },
+ "categories": [
+  "greet",
+  "product",
+  "qty",
+  "price",
+  "sample",
+  "custom",
+  "prod",
+  "pay",
+  "ship",
+  "docs",
+  "after"
+ ],
+ "enums": {
+  "unit": [
+   "piece",
+   "set",
+   "pair",
+   "dozen",
+   "box",
+   "carton",
+   "bag",
+   "roll",
+   "sheet",
+   "kilogram",
+   "meter"
+  ],
+  "color": [
+   "red",
+   "orange",
+   "yellow",
+   "green",
+   "blue",
+   "navy",
+   "purple",
+   "pink",
+   "brown",
+   "beige",
+   "black",
+   "white",
+   "gray",
+   "natural",
+   "multicolor"
+  ],
+  "material": [
+   "cotton",
+   "linen",
+   "silk",
+   "wool",
+   "hemp",
+   "leather",
+   "wood",
+   "bamboo",
+   "rattan",
+   "ceramic",
+   "glass",
+   "metal",
+   "paper",
+   "recycled"
+  ],
+  "incoterm": [
+   "EXW",
+   "FOB",
+   "CIF",
+   "DAP",
+   "DDP"
+  ],
+  "pay": [
+   "bank",
+   "paypal",
+   "card",
+   "wise",
+   "qr",
+   "cash"
+  ],
+  "ship": [
+   "air",
+   "sea",
+   "express",
+   "post",
+   "truck"
+  ],
+  "doc": [
+   "proforma",
+   "invoice",
+   "packing",
+   "origin",
+   "bl",
+   "awb"
+  ]
+ },
+ "phrases": [
+  {
+   "id": "greet.hello",
+   "n": 1,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.hello"
+   ]
+  },
+  {
+   "id": "greet.intro_seller",
+   "n": 2,
+   "cat": "greet",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.intro_buyer",
+   "n": 3,
+   "cat": "greet",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "greet.intro_seller",
+    "product.catalog_send"
+   ]
+  },
+  {
+   "id": "greet.thanks",
+   "n": 4,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.welcome"
+   ]
+  },
+  {
+   "id": "greet.welcome",
+   "n": 5,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.sorry_late",
+   "n": 6,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.wait",
+   "n": 7,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.reply_by",
+   "n": 8,
+   "cat": "greet",
+   "who": "a",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "greet.yes",
+   "n": 9,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.no",
+   "n": 10,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.ok",
+   "n": 11,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.agree",
+   "n": 12,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.think",
+   "n": 13,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.not_understand",
+   "n": 14,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.photo_see"
+   ]
+  },
+  {
+   "id": "greet.understand",
+   "n": 15,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.photo_see",
+   "n": 16,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.photo_send",
+   "n": 17,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.photo_see"
+   ]
+  },
+  {
+   "id": "greet.photo_more",
+   "n": 18,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.photo_see"
+   ]
+  },
+  {
+   "id": "greet.video_send",
+   "n": 19,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "greet.call",
+   "n": 20,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": [
+    "greet.yes",
+    "greet.no"
+   ]
+  },
+  {
+   "id": "greet.closed",
+   "n": 21,
+   "cat": "greet",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "greet.reply_time",
+   "n": 22,
+   "cat": "greet",
+   "who": "s",
+   "vars": {
+    "duration": "duration"
+   },
+   "replies": []
+  },
+  {
+   "id": "greet.bye",
+   "n": 23,
+   "cat": "greet",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.available_ask",
+   "n": 24,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.available_yes",
+    "product.available_no",
+    "product.available_date"
+   ]
+  },
+  {
+   "id": "product.available_yes",
+   "n": 25,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.available_no",
+   "n": 26,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.available_date",
+   "n": 27,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.stock_ask",
+   "n": 28,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.stock_qty"
+   ]
+  },
+  {
+   "id": "product.stock_qty",
+   "n": 29,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.colors_ask",
+   "n": 30,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.color_yes",
+    "product.color_any"
+   ]
+  },
+  {
+   "id": "product.color_yes",
+   "n": 31,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "color": "color"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.color_no",
+   "n": 32,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "color": "color"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.color_any",
+   "n": 33,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.size_ask",
+   "n": 34,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.size_is"
+   ]
+  },
+  {
+   "id": "product.size_is",
+   "n": 35,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "size": "size"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.weight_is",
+   "n": 36,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "weight": "weight"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.material_ask",
+   "n": 37,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.material_is"
+   ]
+  },
+  {
+   "id": "product.material_is",
+   "n": 38,
+   "cat": "product",
+   "who": "s",
+   "vars": {
+    "material": "material"
+   },
+   "replies": []
+  },
+  {
+   "id": "product.handmade",
+   "n": 39,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.custom_ask",
+   "n": 40,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.custom_yes",
+    "product.custom_no"
+   ]
+  },
+  {
+   "id": "product.custom_yes",
+   "n": 41,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.custom_no",
+   "n": 42,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "product.logo_ask",
+   "n": 43,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.logo_embroider",
+    "product.logo_print",
+    "product.custom_no"
+   ]
+  },
+  {
+   "id": "product.logo_embroider",
+   "n": 44,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": [
+    "custom.logo_file"
+   ]
+  },
+  {
+   "id": "product.logo_print",
+   "n": 45,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": [
+    "custom.logo_file"
+   ]
+  },
+  {
+   "id": "product.catalog_ask",
+   "n": 46,
+   "cat": "product",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "product.catalog_send"
+   ]
+  },
+  {
+   "id": "product.catalog_send",
+   "n": 47,
+   "cat": "product",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "qty.want",
+   "n": 48,
+   "cat": "qty",
+   "who": "b",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": [
+    "price.unit_is",
+    "qty.moq_is",
+    "qty.yes_by"
+   ]
+  },
+  {
+   "id": "qty.moq_ask",
+   "n": 49,
+   "cat": "qty",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "qty.moq_is"
+   ]
+  },
+  {
+   "id": "qty.moq_is",
+   "n": 50,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.moq_ok",
+   "n": 51,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.per_week",
+   "n": 52,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.per_month",
+   "n": 53,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.can_by",
+   "n": 54,
+   "cat": "qty",
+   "who": "b",
+   "vars": {
+    "qty": "qty",
+    "date": "date"
+   },
+   "replies": [
+    "qty.yes_by",
+    "qty.only_by",
+    "qty.earliest"
+   ]
+  },
+  {
+   "id": "qty.yes_by",
+   "n": 55,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "qty": "qty",
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.only_by",
+   "n": 56,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "date": "date",
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.earliest",
+   "n": 57,
+   "cat": "qty",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "qty.more_later",
+   "n": 58,
+   "cat": "qty",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "qty.reorder",
+   "n": 59,
+   "cat": "qty",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.ask",
+   "n": 60,
+   "cat": "price",
+   "who": "b",
+   "vars": {
+    "unit": "unit"
+   },
+   "replies": [
+    "price.unit_is"
+   ]
+  },
+  {
+   "id": "price.ask_qty",
+   "n": 61,
+   "cat": "price",
+   "who": "b",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": [
+    "price.total_is",
+    "price.unit_is"
+   ]
+  },
+  {
+   "id": "price.unit_is",
+   "n": 62,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "money": "money",
+    "unit": "unit"
+   },
+   "replies": [
+    "price.accept",
+    "price.discount_ask",
+    "sample.ask"
+   ]
+  },
+  {
+   "id": "price.total_is",
+   "n": 63,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": [
+    "price.accept",
+    "price.discount_ask"
+   ]
+  },
+  {
+   "id": "price.tier",
+   "n": 64,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "qty": "qty",
+    "money": "money",
+    "unit": "unit"
+   },
+   "replies": []
+  },
+  {
+   "id": "price.incl_shipping",
+   "n": 65,
+   "cat": "price",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.excl_shipping",
+   "n": 66,
+   "cat": "price",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.incoterm",
+   "n": 67,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "incoterm": "incoterm"
+   },
+   "replies": []
+  },
+  {
+   "id": "price.discount_ask",
+   "n": 68,
+   "cat": "price",
+   "who": "b",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": [
+    "price.discount_give",
+    "price.best"
+   ]
+  },
+  {
+   "id": "price.discount_give",
+   "n": 69,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "percent": "percent"
+   },
+   "replies": []
+  },
+  {
+   "id": "price.best",
+   "n": 70,
+   "cat": "price",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.budget",
+   "n": 71,
+   "cat": "price",
+   "who": "b",
+   "vars": {
+    "money": "money",
+    "unit": "unit"
+   },
+   "replies": []
+  },
+  {
+   "id": "price.offer",
+   "n": 72,
+   "cat": "price",
+   "who": "b",
+   "vars": {
+    "money": "money",
+    "unit": "unit"
+   },
+   "replies": [
+    "price.accept",
+    "price.best"
+   ]
+  },
+  {
+   "id": "price.accept",
+   "n": 73,
+   "cat": "price",
+   "who": "a",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.quote_ask",
+   "n": 74,
+   "cat": "price",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "price.quote_sent"
+   ]
+  },
+  {
+   "id": "price.quote_sent",
+   "n": 75,
+   "cat": "price",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "price.quote_valid",
+   "n": 76,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "price.currency_ask",
+   "n": 77,
+   "cat": "price",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "price.currency_ok"
+   ]
+  },
+  {
+   "id": "price.currency_ok",
+   "n": 78,
+   "cat": "price",
+   "who": "s",
+   "vars": {
+    "currency": "currency"
+   },
+   "replies": []
+  },
+  {
+   "id": "sample.ask",
+   "n": 79,
+   "cat": "sample",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "sample.yes",
+    "sample.price"
+   ]
+  },
+  {
+   "id": "sample.yes",
+   "n": 80,
+   "cat": "sample",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "sample.price",
+   "n": 81,
+   "cat": "sample",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": []
+  },
+  {
+   "id": "sample.shipping",
+   "n": 82,
+   "cat": "sample",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": []
+  },
+  {
+   "id": "sample.deduct",
+   "n": 83,
+   "cat": "sample",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "sample.ready",
+   "n": 84,
+   "cat": "sample",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "sample.sent",
+   "n": 85,
+   "cat": "sample",
+   "who": "s",
+   "vars": {
+    "text": "text"
+   },
+   "replies": []
+  },
+  {
+   "id": "sample.good",
+   "n": 86,
+   "cat": "sample",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "greet.thanks"
+   ]
+  },
+  {
+   "id": "sample.changes",
+   "n": 87,
+   "cat": "sample",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.color_want",
+   "n": 88,
+   "cat": "custom",
+   "who": "b",
+   "vars": {
+    "color": "color"
+   },
+   "replies": []
+  },
+  {
+   "id": "custom.size_want",
+   "n": 89,
+   "cat": "custom",
+   "who": "b",
+   "vars": {
+    "size": "size"
+   },
+   "replies": []
+  },
+  {
+   "id": "custom.logo_file",
+   "n": 90,
+   "cat": "custom",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.logo_here",
+   "n": 91,
+   "cat": "custom",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.design_check",
+   "n": 92,
+   "cat": "custom",
+   "who": "s",
+   "vars": {},
+   "replies": [
+    "custom.approved",
+    "custom.change"
+   ]
+  },
+  {
+   "id": "custom.approved",
+   "n": 93,
+   "cat": "custom",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.change",
+   "n": 94,
+   "cat": "custom",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.packaging_ask",
+   "n": 95,
+   "cat": "custom",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "greet.yes",
+    "greet.no"
+   ]
+  },
+  {
+   "id": "custom.packed_each",
+   "n": 96,
+   "cat": "custom",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "custom.origin_label",
+   "n": 97,
+   "cat": "custom",
+   "who": "b",
+   "vars": {
+    "country": "country"
+   },
+   "replies": []
+  },
+  {
+   "id": "prod.takes",
+   "n": 98,
+   "cat": "prod",
+   "who": "s",
+   "vars": {
+    "duration": "duration"
+   },
+   "replies": []
+  },
+  {
+   "id": "prod.after_deposit",
+   "n": 99,
+   "cat": "prod",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "prod.started",
+   "n": 100,
+   "cat": "prod",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "prod.progress",
+   "n": 101,
+   "cat": "prod",
+   "who": "s",
+   "vars": {
+    "percent": "percent"
+   },
+   "replies": []
+  },
+  {
+   "id": "prod.done",
+   "n": 102,
+   "cat": "prod",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "prod.checked",
+   "n": 103,
+   "cat": "prod",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "prod.delay",
+   "n": 104,
+   "cat": "prod",
+   "who": "s",
+   "vars": {
+    "duration": "duration"
+   },
+   "replies": []
+  },
+  {
+   "id": "prod.materials",
+   "n": 105,
+   "cat": "prod",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "prod.ready_on",
+   "n": 106,
+   "cat": "prod",
+   "who": "s",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "prod.status_ask",
+   "n": 107,
+   "cat": "prod",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "prod.progress",
+    "prod.done"
+   ]
+  },
+  {
+   "id": "prod.photos_ask",
+   "n": 108,
+   "cat": "prod",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "prod.done"
+   ]
+  },
+  {
+   "id": "pay.how",
+   "n": 109,
+   "cat": "pay",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "pay.accept"
+   ]
+  },
+  {
+   "id": "pay.accept",
+   "n": 110,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "pay": "pay"
+   },
+   "replies": []
+  },
+  {
+   "id": "pay.deposit",
+   "n": 111,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "percent": "percent",
+    "money": "money"
+   },
+   "replies": [
+    "pay.paid"
+   ]
+  },
+  {
+   "id": "pay.balance",
+   "n": 112,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": [
+    "pay.paid"
+   ]
+  },
+  {
+   "id": "pay.full",
+   "n": 113,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": [
+    "pay.paid"
+   ]
+  },
+  {
+   "id": "pay.bank_ask",
+   "n": 114,
+   "cat": "pay",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "pay.bank_sent"
+   ]
+  },
+  {
+   "id": "pay.bank_sent",
+   "n": 115,
+   "cat": "pay",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "pay.account",
+   "n": 116,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "text": "text"
+   },
+   "replies": []
+  },
+  {
+   "id": "pay.paid",
+   "n": 117,
+   "cat": "pay",
+   "who": "b",
+   "vars": {
+    "money": "money"
+   },
+   "replies": [
+    "pay.received",
+    "pay.not_received"
+   ]
+  },
+  {
+   "id": "pay.received",
+   "n": 118,
+   "cat": "pay",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": []
+  },
+  {
+   "id": "pay.not_received",
+   "n": 119,
+   "cat": "pay",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "pay.fees",
+   "n": 120,
+   "cat": "pay",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "pay.invoice_ask",
+   "n": 121,
+   "cat": "pay",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "pay.invoice_sent"
+   ]
+  },
+  {
+   "id": "pay.invoice_sent",
+   "n": 122,
+   "cat": "pay",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "ship.to",
+   "n": 123,
+   "cat": "ship",
+   "who": "b",
+   "vars": {
+    "country": "country"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.can_ask",
+   "n": 124,
+   "cat": "ship",
+   "who": "b",
+   "vars": {
+    "country": "country"
+   },
+   "replies": [
+    "ship.can_yes",
+    "ship.method"
+   ]
+  },
+  {
+   "id": "ship.can_yes",
+   "n": 125,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "country": "country"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.method_ask",
+   "n": 126,
+   "cat": "ship",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "ship.method"
+   ]
+  },
+  {
+   "id": "ship.method",
+   "n": 127,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "ship": "ship"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.cost",
+   "n": 128,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.time",
+   "n": 129,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "duration": "duration"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.weight",
+   "n": 130,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "weight": "weight"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.boxes",
+   "n": 131,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.box_size",
+   "n": 132,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "size": "size"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.shipped",
+   "n": 133,
+   "cat": "ship",
+   "who": "s",
+   "vars": {},
+   "replies": [
+    "greet.thanks"
+   ]
+  },
+  {
+   "id": "ship.tracking",
+   "n": 134,
+   "cat": "ship",
+   "who": "s",
+   "vars": {
+    "text": "text"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.address_ask",
+   "n": 135,
+   "cat": "ship",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "ship.agent",
+   "n": 136,
+   "cat": "ship",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "ship.pickup",
+   "n": 137,
+   "cat": "ship",
+   "who": "b",
+   "vars": {
+    "date": "date"
+   },
+   "replies": []
+  },
+  {
+   "id": "ship.arrived",
+   "n": 138,
+   "cat": "ship",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "after.review"
+   ]
+  },
+  {
+   "id": "ship.not_arrived",
+   "n": 139,
+   "cat": "ship",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "ship.tracking"
+   ]
+  },
+  {
+   "id": "docs.need",
+   "n": 140,
+   "cat": "docs",
+   "who": "b",
+   "vars": {
+    "doc": "doc"
+   },
+   "replies": [
+    "docs.sent"
+   ]
+  },
+  {
+   "id": "docs.sent",
+   "n": 141,
+   "cat": "docs",
+   "who": "s",
+   "vars": {
+    "doc": "doc"
+   },
+   "replies": []
+  },
+  {
+   "id": "docs.hs",
+   "n": 142,
+   "cat": "docs",
+   "who": "s",
+   "vars": {
+    "text": "text"
+   },
+   "replies": []
+  },
+  {
+   "id": "docs.origin",
+   "n": 143,
+   "cat": "docs",
+   "who": "s",
+   "vars": {
+    "country": "country"
+   },
+   "replies": []
+  },
+  {
+   "id": "docs.co_ask",
+   "n": 144,
+   "cat": "docs",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "docs.co_yes",
+    "docs.co_no"
+   ]
+  },
+  {
+   "id": "docs.co_yes",
+   "n": 145,
+   "cat": "docs",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "docs.co_no",
+   "n": 146,
+   "cat": "docs",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "docs.cleared",
+   "n": 147,
+   "cat": "docs",
+   "who": "b",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "docs.held",
+   "n": 148,
+   "cat": "docs",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "docs.sent"
+   ]
+  },
+  {
+   "id": "after.good",
+   "n": 149,
+   "cat": "after",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "after.thanks"
+   ]
+  },
+  {
+   "id": "after.damaged",
+   "n": 150,
+   "cat": "after",
+   "who": "b",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": [
+    "after.replace",
+    "after.refund"
+   ]
+  },
+  {
+   "id": "after.missing",
+   "n": 151,
+   "cat": "after",
+   "who": "b",
+   "vars": {
+    "qty": "qty"
+   },
+   "replies": [
+    "after.replace",
+    "after.refund"
+   ]
+  },
+  {
+   "id": "after.different",
+   "n": 152,
+   "cat": "after",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "after.replace"
+   ]
+  },
+  {
+   "id": "after.solve",
+   "n": 153,
+   "cat": "after",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "after.replace",
+    "after.refund",
+    "after.discount"
+   ]
+  },
+  {
+   "id": "after.replace",
+   "n": 154,
+   "cat": "after",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "after.refund",
+   "n": 155,
+   "cat": "after",
+   "who": "s",
+   "vars": {
+    "money": "money"
+   },
+   "replies": []
+  },
+  {
+   "id": "after.discount",
+   "n": 156,
+   "cat": "after",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "after.review",
+   "n": 157,
+   "cat": "after",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  },
+  {
+   "id": "after.reorder",
+   "n": 158,
+   "cat": "after",
+   "who": "b",
+   "vars": {},
+   "replies": [
+    "after.thanks"
+   ]
+  },
+  {
+   "id": "after.thanks",
+   "n": 159,
+   "cat": "after",
+   "who": "s",
+   "vars": {},
+   "replies": []
+  }
+ ]
+}
