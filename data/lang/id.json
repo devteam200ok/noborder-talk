@@ -337,6 +337,17 @@
     "about": "Tentang",
     "download": "Unduh buku frasa",
     "privacy": "Pesan tidak disimpan di server mana pun. Pesan dibawa di dalam tautan yang Anda kirim.",
-    "langMissing": "Kalimat ini belum diterjemahkan ke bahasa ini. Teks bahasa Inggris ditampilkan."
+    "langMissing": "Kalimat ini belum diterjemahkan ke bahasa ini. Teks bahasa Inggris ditampilkan.",
+    "print": "Cetak daftar kalimat",
+    "swap": "Tukar bahasa",
+    "sent": "Terkirim",
+    "noResults": "Kalimat tidak ditemukan.",
+    "size.l": "Panjang",
+    "size.w": "Lebar",
+    "size.h": "Tinggi (opsional)",
+    "email": "Email",
+    "sms": "SMS",
+    "skip": "Langsung ke kalimat",
+    "noscript": "NoBorder Talk memerlukan JavaScript. Mohon aktifkan, atau gunakan daftar kalimat yang bisa dicetak."
   }
 }

@@ -348,6 +348,17 @@
     "about": "Om appen",
     "download": "Download parløren",
     "privacy": "Beskeder gemmes ikke på nogen server. De ligger i selve linket, du sender.",
-    "langMissing": "Denne sætning er ikke oversat til dette sprog endnu. Den engelske tekst vises."
+    "langMissing": "Denne sætning er ikke oversat til dette sprog endnu. Den engelske tekst vises.",
+    "print": "Udskriv sætningslisten",
+    "swap": "Byt om på sprogene",
+    "sent": "Sendt",
+    "noResults": "Ingen sætninger fundet.",
+    "size.l": "Længde",
+    "size.w": "Bredde",
+    "size.h": "Højde (valgfri)",
+    "email": "E-mail",
+    "sms": "SMS",
+    "skip": "Gå til sætningerne",
+    "noscript": "NoBorder Talk kræver JavaScript. Slå det venligst til, eller brug den udskrivbare sætningsliste."
   }
 }

@@ -348,6 +348,17 @@
     "about": "Hakkında",
     "download": "Cümle kitabını indir",
     "privacy": "Mesajlar hiçbir sunucuda saklanmaz. Gönderdiğiniz bağlantının içinde taşınırlar.",
-    "langMissing": "Bu cümle henüz bu dile çevrilmedi. İngilizce metin gösteriliyor."
+    "langMissing": "Bu cümle henüz bu dile çevrilmedi. İngilizce metin gösteriliyor.",
+    "print": "Cümle listesini yazdır",
+    "swap": "Dillerin yerini değiştir",
+    "sent": "Gönderildi",
+    "noResults": "Cümle bulunamadı.",
+    "size.l": "Uzunluk",
+    "size.w": "Genişlik",
+    "size.h": "Yükseklik (isteğe bağlı)",
+    "email": "E-posta",
+    "sms": "SMS",
+    "skip": "Cümlelere geç",
+    "noscript": "NoBorder Talk için JavaScript gerekir. Lütfen etkinleştirin veya yazdırılabilir cümle listesini kullanın."
   }
 }

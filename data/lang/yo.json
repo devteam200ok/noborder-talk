@@ -337,6 +337,17 @@
     "about": "Nípa áàpù yìí",
     "download": "Ṣe ìgbàsílẹ̀ ìwé gbólóhùn",
     "privacy": "A kò tọ́jú àwọn àtẹ̀jíṣẹ́ sórí sáfà kankan. Inú ìjápọ̀ tí ẹ fi ránṣẹ́ ni wọ́n wà.",
-    "langMissing": "A kò tíì túmọ̀ gbólóhùn yìí sí èdè yìí. Ọ̀rọ̀ Gẹ̀ẹ́sì ni a fi hàn."
+    "langMissing": "A kò tíì túmọ̀ gbólóhùn yìí sí èdè yìí. Ọ̀rọ̀ Gẹ̀ẹ́sì ni a fi hàn.",
+    "print": "Tẹ̀ àtòjọ gbólóhùn jáde",
+    "swap": "Pààrọ̀ àwọn èdè",
+    "sent": "A ti fi ránṣẹ́",
+    "noResults": "A kò rí gbólóhùn kankan.",
+    "size.l": "Gígùn",
+    "size.w": "Fífẹ̀",
+    "size.h": "Gíga (kò pọn dandan)",
+    "email": "Ímeèlì",
+    "sms": "SMS",
+    "skip": "Fò lọ sí àwọn gbólóhùn",
+    "noscript": "NoBorder Talk nílò JavaScript. Ẹ jọ̀ọ́, ẹ mú un ṣiṣẹ́, tàbí kí ẹ lo àtòjọ gbólóhùn tí a lè tẹ̀ jáde."
   }
 }

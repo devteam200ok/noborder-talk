@@ -57,7 +57,7 @@ async function ensure(...codes) {
     try { PK[c] = await loadJSON(`lang/${LANG[c] ? c : 'en'}.json`); } catch { PK[c] = PK.en; toast(T(S.me, 'offline')); }
   }));
 }
-const T = (code, key) => (PK[code] && PK[code].ui && PK[code].ui[key]) || (PK.en && PK.en.ui[key]) || CFG.fallback[key] || key;
+const T = (code, key) => (PK[code] && PK[code].ui && PK[code].ui[key]) || (PK.en && PK.en.ui[key]) || key;
 const say = (code, it) => render(code, PK[code] || PK.en, PK.en, D.byN.get(it.n), it.v || {});
 const parts = (code, it) => renderParts(code, PK[code] || PK.en, PK.en, D.byN.get(it.n), it.v || {});
 const catName = (code, c) => (PK[code] && PK[code].cat && PK[code].cat[c]) || PK.en.cat[c] || c;

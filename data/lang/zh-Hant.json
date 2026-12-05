@@ -337,6 +337,17 @@
     "about": "關於",
     "download": "下載常用語手冊",
     "privacy": "訊息不會儲存在任何伺服器上，而是包含在您傳送的連結中。",
-    "langMissing": "這句話尚未翻譯成此語言，目前顯示英文原文。"
+    "langMissing": "這句話尚未翻譯成此語言，目前顯示英文原文。",
+    "print": "列印句子清單",
+    "swap": "互換語言",
+    "sent": "已傳送",
+    "noResults": "找不到句子。",
+    "size.l": "長度",
+    "size.w": "寬度",
+    "size.h": "高度（選填）",
+    "email": "電子郵件",
+    "sms": "簡訊",
+    "skip": "跳到句子清單",
+    "noscript": "NoBorder Talk 需要 JavaScript。請開啟 JavaScript，或使用可列印的句子清單。"
   }
 }

@@ -348,6 +348,17 @@
     "about": "Over de app",
     "download": "Taalgids downloaden",
     "privacy": "Berichten worden op geen enkele server opgeslagen. Ze reizen mee in de link die u verstuurt.",
-    "langMissing": "Deze zin is nog niet in deze taal vertaald. De Engelse tekst wordt getoond."
+    "langMissing": "Deze zin is nog niet in deze taal vertaald. De Engelse tekst wordt getoond.",
+    "print": "Zinnenlijst afdrukken",
+    "swap": "Talen omwisselen",
+    "sent": "Verstuurd",
+    "noResults": "Geen zinnen gevonden.",
+    "size.l": "Lengte",
+    "size.w": "Breedte",
+    "size.h": "Hoogte (optioneel)",
+    "email": "E-mail",
+    "sms": "Sms",
+    "skip": "Direct naar de zinnen",
+    "noscript": "NoBorder Talk heeft JavaScript nodig. Zet het alstublieft aan of gebruik de afdrukbare zinnenlijst."
   }
 }

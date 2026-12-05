@@ -348,6 +348,17 @@
     "about": "Kuhusu",
     "download": "Pakua kitabu cha misemo",
     "privacy": "Jumbe hazihifadhiwi kwenye seva yoyote. Zinasafiri ndani ya kiungo unachotuma.",
-    "langMissing": "Sentensi hii bado haijatafsiriwa kwa lugha hii. Maandishi ya Kiingereza yanaonyeshwa."
+    "langMissing": "Sentensi hii bado haijatafsiriwa kwa lugha hii. Maandishi ya Kiingereza yanaonyeshwa.",
+    "print": "Chapisha orodha ya sentensi",
+    "swap": "Badilisha nafasi za lugha",
+    "sent": "Imetumwa",
+    "noResults": "Hakuna sentensi zilizopatikana.",
+    "size.l": "Urefu",
+    "size.w": "Upana",
+    "size.h": "Kimo (si lazima)",
+    "email": "Barua pepe",
+    "sms": "SMS",
+    "skip": "Ruka hadi kwenye sentensi",
+    "noscript": "NoBorder Talk inahitaji JavaScript. Tafadhali iwashe, au tumia orodha ya sentensi inayoweza kuchapishwa."
   }
 }

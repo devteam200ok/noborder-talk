@@ -337,6 +337,17 @@
     "about": "Perihal",
     "download": "Muat turun buku frasa",
     "privacy": "Mesej tidak disimpan di mana-mana pelayan. Mesej dibawa di dalam pautan yang anda hantar.",
-    "langMissing": "Ayat ini belum diterjemahkan ke dalam bahasa ini. Teks bahasa Inggeris dipaparkan."
+    "langMissing": "Ayat ini belum diterjemahkan ke dalam bahasa ini. Teks bahasa Inggeris dipaparkan.",
+    "print": "Cetak senarai ayat",
+    "swap": "Tukar bahasa",
+    "sent": "Dihantar",
+    "noResults": "Tiada ayat ditemui.",
+    "size.l": "Panjang",
+    "size.w": "Lebar",
+    "size.h": "Tinggi (pilihan)",
+    "email": "E-mel",
+    "sms": "SMS",
+    "skip": "Langkau ke ayat",
+    "noscript": "NoBorder Talk memerlukan JavaScript. Sila hidupkannya, atau gunakan senarai ayat yang boleh dicetak."
   }
 }

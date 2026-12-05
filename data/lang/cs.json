@@ -370,6 +370,17 @@
     "about": "O aplikaci",
     "download": "Stáhnout konverzační příručku",
     "privacy": "Zprávy se neukládají na žádný server. Putují uvnitř odkazu, který odešlete.",
-    "langMissing": "Tato věta zatím není přeložena do tohoto jazyka. Zobrazuje se anglický text."
+    "langMissing": "Tato věta zatím není přeložena do tohoto jazyka. Zobrazuje se anglický text.",
+    "print": "Vytisknout seznam vět",
+    "swap": "Prohodit jazyky",
+    "sent": "Odesláno",
+    "noResults": "Nebyly nalezeny žádné věty.",
+    "size.l": "Délka",
+    "size.w": "Šířka",
+    "size.h": "Výška (nepovinné)",
+    "email": "E-mail",
+    "sms": "SMS",
+    "skip": "Přejít k větám",
+    "noscript": "NoBorder Talk potřebuje JavaScript. Zapněte ho prosím, nebo použijte seznam vět k tisku."
   }
 }

@@ -348,6 +348,17 @@
     "about": "Game da manhajar",
     "download": "Sauke littafin jumloli",
     "privacy": "Ba a ajiye saƙonni a kowace sabar ba. Suna tafiya ne a cikin mahaɗin da kuka aika.",
-    "langMissing": "Ba a fassara wannan jumla zuwa wannan harshe ba tukuna. Ana nuna rubutun Turanci."
+    "langMissing": "Ba a fassara wannan jumla zuwa wannan harshe ba tukuna. Ana nuna rubutun Turanci.",
+    "print": "Buga jerin jumloli",
+    "swap": "Musanya harsuna",
+    "sent": "An aika",
+    "noResults": "Ba a sami jumla ba.",
+    "size.l": "Tsawo",
+    "size.w": "Faɗi",
+    "size.h": "Tsayi (ba dole ba)",
+    "email": "Imel",
+    "sms": "SMS",
+    "skip": "Tsallaka zuwa jumloli",
+    "noscript": "NoBorder Talk yana buƙatar JavaScript. Don Allah ku kunna shi, ko ku yi amfani da jerin jumloli da za a iya bugawa."
   }
 }

@@ -359,6 +359,17 @@
     "about": "Despre",
     "download": "Descărcați ghidul de conversație",
     "privacy": "Mesajele nu sunt stocate pe niciun server. Ele călătoresc în linkul pe care îl trimiteți.",
-    "langMissing": "Această frază nu este încă tradusă în această limbă. Se afișează textul în engleză."
+    "langMissing": "Această frază nu este încă tradusă în această limbă. Se afișează textul în engleză.",
+    "print": "Imprimați lista de fraze",
+    "swap": "Inversați limbile",
+    "sent": "Trimis",
+    "noResults": "Nu s-a găsit nicio frază.",
+    "size.l": "Lungime",
+    "size.w": "Lățime",
+    "size.h": "Înălțime (opțional)",
+    "email": "E-mail",
+    "sms": "SMS",
+    "skip": "Treceți la fraze",
+    "noscript": "NoBorder Talk are nevoie de JavaScript. Vă rugăm să-l activați sau să folosiți lista de fraze pentru imprimare."
   }
 }

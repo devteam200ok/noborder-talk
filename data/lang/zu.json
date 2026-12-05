@@ -348,6 +348,17 @@
     "about": "Mayelana ne-app",
     "download": "Landa incwadi yemisho",
     "privacy": "Imilayezo ayigcinwa kunoma iyiphi iseva. Ihamba ngaphakathi kwesixhumanisi osithumelayo.",
-    "langMissing": "Lo musho awukahunyushelwa kulolu limi. Kuboniswa umbhalo wesiNgisi."
+    "langMissing": "Lo musho awukahunyushelwa kulolu limi. Kuboniswa umbhalo wesiNgisi.",
+    "print": "Phrinta uhlu lwemisho",
+    "swap": "Shintshanisa izilimi",
+    "sent": "Kuthunyelwe",
+    "noResults": "Ayikho imisho etholakele.",
+    "size.l": "Ubude",
+    "size.w": "Ububanzi",
+    "size.h": "Ukuphakama (akuphoqelekile)",
+    "email": "I-imeyili",
+    "sms": "SMS",
+    "skip": "Yeqela emishweni",
+    "noscript": "I-NoBorder Talk idinga i-JavaScript. Sicela uyivule, noma usebenzise uhlu lwemisho olungaphrintwa."
   }
 }

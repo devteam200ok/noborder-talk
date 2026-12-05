@@ -359,6 +359,17 @@
     "about": "Informazioni",
     "download": "Scarica il frasario",
     "privacy": "I messaggi non vengono salvati su nessun server. Viaggiano all'interno del link che invii.",
-    "langMissing": "Questa frase non è ancora tradotta in questa lingua. Viene mostrato il testo in inglese."
+    "langMissing": "Questa frase non è ancora tradotta in questa lingua. Viene mostrato il testo in inglese.",
+    "print": "Stampa l'elenco delle frasi",
+    "swap": "Scambia le lingue",
+    "sent": "Inviato",
+    "noResults": "Nessuna frase trovata.",
+    "size.l": "Lunghezza",
+    "size.w": "Larghezza",
+    "size.h": "Altezza (facoltativa)",
+    "email": "Email",
+    "sms": "SMS",
+    "skip": "Vai alle frasi",
+    "noscript": "NoBorder Talk ha bisogno di JavaScript. Attivalo, per favore, oppure usa l'elenco delle frasi da stampare."
   }
 }

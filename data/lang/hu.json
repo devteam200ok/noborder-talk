@@ -348,6 +348,17 @@
     "about": "Névjegy",
     "download": "A mondatgyűjtemény letöltése",
     "privacy": "Az üzeneteket semmilyen szerver nem tárolja. Az általad küldött linkben utaznak.",
-    "langMissing": "Ez a mondat még nincs lefordítva erre a nyelvre. Az angol szöveg látható."
+    "langMissing": "Ez a mondat még nincs lefordítva erre a nyelvre. Az angol szöveg látható.",
+    "print": "A mondatlista nyomtatása",
+    "swap": "Nyelvek felcserélése",
+    "sent": "Elküldve",
+    "noResults": "Nem találtunk mondatot.",
+    "size.l": "Hosszúság",
+    "size.w": "Szélesség",
+    "size.h": "Magasság (nem kötelező)",
+    "email": "E-mail",
+    "sms": "SMS",
+    "skip": "Ugrás a mondatokhoz",
+    "noscript": "A NoBorder Talk működéséhez JavaScript szükséges. Kapcsold be, vagy használd a nyomtatható mondatlistát."
   }
 }

@@ -21,21 +21,6 @@ const REPO = 'https://github.com/devteam200ok/noborder-talk';
 
 const ORDER = LANGUAGES;
 
-// UI texts added after the first translation round; English until translated.
-const EXTRA_UI = {
-  print: 'Print the phrase list',
-  swap: 'Swap languages',
-  sent: 'Sent',
-  noResults: 'No sentences found.',
-  'size.l': 'Length',
-  'size.w': 'Width',
-  'size.h': 'Height (optional)',
-  email: 'Email',
-  sms: 'SMS',
-  skip: 'Skip to sentences',
-  noscript: 'NoBorder Talk needs JavaScript. Please turn it on, or use the printable phrase list.',
-};
-
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const readJSON = (p) => JSON.parse(read(p));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -48,7 +33,7 @@ const codes = [...ORDER.filter((c) => available.has(c)), ...[...available].filte
 const packs = Object.fromEntries(codes.map((c) => [c, readJSON(`data/lang/${c}.json`)]));
 const en = packs.en;
 const langs = codes.map((c) => ({ code: c, name: packs[c]._meta.name, native: packs[c]._meta.native, dir: packs[c]._meta.dir === 'rtl' ? 'rtl' : 'ltr' }));
-const ui = (c, k) => (packs[c].ui && packs[c].ui[k]) || en.ui[k] || EXTRA_UI[k] || k;
+const ui = (c, k) => (packs[c].ui && packs[c].ui[k]) || en.ui[k] || k;
 const pathOf = (c) => (c === 'en' ? '/' : `/${c}/`);
 
 // One version for every cached file: changes when any input changes.
@@ -112,7 +97,7 @@ function page(c) {
   const L = langs.find((l) => l.code === c);
   const t = (k) => esc(ui(c, k));
   const url = `${ORIGIN}${pathOf(c)}`;
-  const cfg = { v: BUILD, page: c, version: pkg.version, langs, fallback: EXTRA_UI };
+  const cfg = { v: BUILD, page: c, version: pkg.version, langs };
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'NoBorder Talk', url, description: ui(c, 'intro'), applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: codes, license: 'https://opensource.org/licenses/MIT', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'NoBorder Market', url: SITE } };
   return `<!doctype html>
 <html lang="${c}" dir="${L.dir}">
@@ -308,7 +293,7 @@ const book = {
   enums: data.enums,
   words: Object.fromEntries(Object.keys(en.enum).map((k) => [k, Object.fromEntries(codes.map((c) => [c, (packs[c].enum || {})[k] ?? en.enum[k]]))])),
   phrases: data.phrases.map((p) => ({ n: p.n, id: p.id, category: p.cat, who: p.who, vars: p.vars, replies: p.replies, text: Object.fromEntries(codes.map((c) => [c, (packs[c].phrases || {})[p.id] || en.phrases[p.id]])) })),
-  ui: Object.fromEntries(codes.map((c) => [c, { ...EXTRA_UI, ...en.ui, ...(packs[c].ui || {}) }])),
+  ui: Object.fromEntries(codes.map((c) => [c, { ...en.ui, ...(packs[c].ui || {}) }])),
 };
 const bookJSON = `${JSON.stringify(book, null, 1)}\n`;
 
@@ -330,7 +315,7 @@ const wordsCSV = csv([['key', ...codes], ...wordRows]);
 const appCSV = csv([
   ['key', ...codes],
   ...Object.keys(en.cat).map((k) => [`cat.${k}`, ...codes.map((c) => (packs[c].cat || {})[k] || '')]),
-  ...Object.keys({ ...en.ui, ...EXTRA_UI }).map((k) => [`ui.${k}`, ...codes.map((c) => (packs[c].ui || {})[k] || (c === 'en' ? EXTRA_UI[k] || '' : ''))]),
+  ...Object.keys(en.ui).map((k) => [`ui.${k}`, ...codes.map((c) => (packs[c].ui || {})[k] || '')]),
 ]);
 const readme = `NoBorder Talk phrasebook ${pkg.version}
 ${'='.repeat(26 + pkg.version.length)}

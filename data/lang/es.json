@@ -359,6 +359,17 @@
     "about": "Acerca de",
     "download": "Descargar la guía de conversación",
     "privacy": "Los mensajes no se guardan en ningún servidor. Viajan dentro del enlace que usted envía.",
-    "langMissing": "Esta frase aún no está traducida a este idioma. Se muestra el texto en inglés."
+    "langMissing": "Esta frase aún no está traducida a este idioma. Se muestra el texto en inglés.",
+    "print": "Imprimir la lista de frases",
+    "swap": "Intercambiar idiomas",
+    "sent": "Enviado",
+    "noResults": "No se encontraron frases.",
+    "size.l": "Largo",
+    "size.w": "Ancho",
+    "size.h": "Alto (opcional)",
+    "email": "Correo",
+    "sms": "SMS",
+    "skip": "Ir a las frases",
+    "noscript": "NoBorder Talk necesita JavaScript. Por favor, actívelo o use la lista de frases para imprimir."
   }
 }

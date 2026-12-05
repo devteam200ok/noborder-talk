@@ -337,6 +337,17 @@
     "about": "Giới thiệu",
     "download": "Tải sổ tay mẫu câu",
     "privacy": "Tin nhắn không được lưu trên bất kỳ máy chủ nào. Tin nhắn nằm trong đường link bạn gửi.",
-    "langMissing": "Câu này chưa được dịch sang ngôn ngữ này. Đang hiển thị bản tiếng Anh."
+    "langMissing": "Câu này chưa được dịch sang ngôn ngữ này. Đang hiển thị bản tiếng Anh.",
+    "print": "In danh sách mẫu câu",
+    "swap": "Hoán đổi ngôn ngữ",
+    "sent": "Đã gửi",
+    "noResults": "Không tìm thấy câu nào.",
+    "size.l": "Chiều dài",
+    "size.w": "Chiều rộng",
+    "size.h": "Chiều cao (không bắt buộc)",
+    "email": "Email",
+    "sms": "SMS",
+    "skip": "Chuyển đến danh sách câu",
+    "noscript": "NoBorder Talk cần JavaScript. Vui lòng bật JavaScript hoặc dùng danh sách mẫu câu để in."
   }
 }

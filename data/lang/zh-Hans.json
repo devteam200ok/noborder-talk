@@ -337,6 +337,17 @@
     "about": "关于",
     "download": "下载短语手册",
     "privacy": "消息不会存储在任何服务器上，而是包含在您发送的链接中。",
-    "langMissing": "此句尚未翻译成该语言，显示的是英文原文。"
+    "langMissing": "此句尚未翻译成该语言，显示的是英文原文。",
+    "print": "打印句子列表",
+    "swap": "互换语言",
+    "sent": "已发送",
+    "noResults": "未找到句子。",
+    "size.l": "长度",
+    "size.w": "宽度",
+    "size.h": "高度（选填）",
+    "email": "电子邮件",
+    "sms": "短信",
+    "skip": "跳到句子列表",
+    "noscript": "NoBorder Talk 需要 JavaScript。请开启 JavaScript，或使用可打印的句子列表。"
   }
 }

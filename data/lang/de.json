@@ -348,6 +348,17 @@
     "about": "Über die App",
     "download": "Sprachführer herunterladen",
     "privacy": "Nachrichten werden auf keinem Server gespeichert. Sie sind in dem Link enthalten, den Sie senden.",
-    "langMissing": "Dieser Satz ist noch nicht in diese Sprache übersetzt. Der englische Text wird angezeigt."
+    "langMissing": "Dieser Satz ist noch nicht in diese Sprache übersetzt. Der englische Text wird angezeigt.",
+    "print": "Satzliste drucken",
+    "swap": "Sprachen tauschen",
+    "sent": "Gesendet",
+    "noResults": "Keine Sätze gefunden.",
+    "size.l": "Länge",
+    "size.w": "Breite",
+    "size.h": "Höhe (optional)",
+    "email": "E-Mail",
+    "sms": "SMS",
+    "skip": "Zu den Sätzen springen",
+    "noscript": "NoBorder Talk benötigt JavaScript. Bitte aktivieren Sie es oder nutzen Sie die druckbare Satzliste."
   }
 }

@@ -370,6 +370,17 @@
     "about": "O aplikacji",
     "download": "Pobierz rozmówki",
     "privacy": "Wiadomości nie są przechowywane na żadnym serwerze. Podróżują w linku, który wysyłasz.",
-    "langMissing": "To zdanie nie zostało jeszcze przetłumaczone na ten język. Wyświetlany jest tekst angielski."
+    "langMissing": "To zdanie nie zostało jeszcze przetłumaczone na ten język. Wyświetlany jest tekst angielski.",
+    "print": "Wydrukuj listę zdań",
+    "swap": "Zamień języki",
+    "sent": "Wysłano",
+    "noResults": "Nie znaleziono zdań.",
+    "size.l": "Długość",
+    "size.w": "Szerokość",
+    "size.h": "Wysokość (opcjonalnie)",
+    "email": "E-mail",
+    "sms": "SMS",
+    "skip": "Przejdź do zdań",
+    "noscript": "NoBorder Talk wymaga obsługi JavaScript. Włącz ją lub skorzystaj z listy zdań do druku."
   }
 }

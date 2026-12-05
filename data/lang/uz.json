@@ -348,6 +348,17 @@
     "about": "Ilova haqida",
     "download": "Soʻzlashgichni yuklab olish",
     "privacy": "Xabarlar hech qanday serverda saqlanmaydi. Ular siz yuborgan havola ichida boradi.",
-    "langMissing": "Bu jumla hali bu tilga tarjima qilinmagan. Inglizcha matn koʻrsatilmoqda."
+    "langMissing": "Bu jumla hali bu tilga tarjima qilinmagan. Inglizcha matn koʻrsatilmoqda.",
+    "print": "Jumlalar roʻyxatini chop etish",
+    "swap": "Tillarning oʻrnini almashtirish",
+    "sent": "Yuborildi",
+    "noResults": "Jumla topilmadi.",
+    "size.l": "Uzunlik",
+    "size.w": "Kenglik",
+    "size.h": "Balandlik (ixtiyoriy)",
+    "email": "Elektron pochta",
+    "sms": "SMS",
+    "skip": "Jumlalarga oʻtish",
+    "noscript": "NoBorder Talk ishlashi uchun JavaScript kerak. Iltimos, uni yoqing yoki chop etish uchun jumlalar roʻyxatidan foydalaning."
   }
 }

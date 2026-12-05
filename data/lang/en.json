@@ -348,6 +348,17 @@
   "about": "About",
   "download": "Download the phrasebook",
   "privacy": "Messages are not stored on any server. They travel inside the link you send.",
-  "langMissing": "This sentence is not translated into this language yet. The English text is shown."
+  "langMissing": "This sentence is not translated into this language yet. The English text is shown.",
+  "print": "Print the phrase list",
+  "swap": "Swap languages",
+  "sent": "Sent",
+  "noResults": "No sentences found.",
+  "size.l": "Length",
+  "size.w": "Width",
+  "size.h": "Height (optional)",
+  "email": "Email",
+  "sms": "SMS",
+  "skip": "Skip to sentences",
+  "noscript": "NoBorder Talk needs JavaScript. Please turn it on, or use the printable phrase list."
  }
 }

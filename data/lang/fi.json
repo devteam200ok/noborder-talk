@@ -348,6 +348,17 @@
     "about": "Tietoa",
     "download": "Lataa fraasisanakirja",
     "privacy": "Viestejä ei tallenneta millekään palvelimelle. Ne kulkevat lähettämäsi linkin sisällä.",
-    "langMissing": "Tätä lausetta ei ole vielä käännetty tälle kielelle. Näytetään englanninkielinen teksti."
+    "langMissing": "Tätä lausetta ei ole vielä käännetty tälle kielelle. Näytetään englanninkielinen teksti.",
+    "print": "Tulosta lauseluettelo",
+    "swap": "Vaihda kielet päittäin",
+    "sent": "Lähetetty",
+    "noResults": "Lauseita ei löytynyt.",
+    "size.l": "Pituus",
+    "size.w": "Leveys",
+    "size.h": "Korkeus (valinnainen)",
+    "email": "Sähköposti",
+    "sms": "Tekstiviesti",
+    "skip": "Siirry lauseisiin",
+    "noscript": "NoBorder Talk vaatii, että JavaScript on käytössä. Ota se käyttöön tai käytä tulostettavaa lauseluetteloa."
   }
 }

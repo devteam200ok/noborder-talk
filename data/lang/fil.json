@@ -348,6 +348,17 @@
     "about": "Tungkol dito",
     "download": "I-download ang phrasebook",
     "privacy": "Hindi iniimbak ang mga mensahe sa anumang server. Nasa loob ng link na ipinapadala mo ang mga ito.",
-    "langMissing": "Hindi pa naisasalin sa wikang ito ang pangungusap na ito. Ipinapakita ang Ingles na teksto."
+    "langMissing": "Hindi pa naisasalin sa wikang ito ang pangungusap na ito. Ipinapakita ang Ingles na teksto.",
+    "print": "I-print ang listahan ng mga pangungusap",
+    "swap": "Pagpalitin ang mga wika",
+    "sent": "Naipadala na",
+    "noResults": "Walang nahanap na pangungusap.",
+    "size.l": "Haba",
+    "size.w": "Lapad",
+    "size.h": "Taas (opsyonal)",
+    "email": "Email",
+    "sms": "Text",
+    "skip": "Lumaktaw sa mga pangungusap",
+    "noscript": "Kailangan ng NoBorder Talk ang JavaScript. Pakipagana ito, o gamitin ang listahan ng mga pangungusap na puwedeng i-print."
   }
 }

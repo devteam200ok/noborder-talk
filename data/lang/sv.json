@@ -348,6 +348,17 @@
     "about": "Om appen",
     "download": "Ladda ner parlören",
     "privacy": "Meddelanden lagras inte på någon server. De följer med i länken som du skickar.",
-    "langMissing": "Den här meningen är inte översatt till det här språket än. Den engelska texten visas."
+    "langMissing": "Den här meningen är inte översatt till det här språket än. Den engelska texten visas.",
+    "print": "Skriv ut fraslistan",
+    "swap": "Byt plats på språken",
+    "sent": "Skickat",
+    "noResults": "Inga meningar hittades.",
+    "size.l": "Längd",
+    "size.w": "Bredd",
+    "size.h": "Höjd (valfritt)",
+    "email": "E-post",
+    "sms": "Sms",
+    "skip": "Hoppa till meningarna",
+    "noscript": "NoBorder Talk behöver JavaScript. Slå på det eller använd den utskrivbara fraslistan."
   }
 }

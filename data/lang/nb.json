@@ -348,6 +348,17 @@
     "about": "Om appen",
     "download": "Last ned parløren",
     "privacy": "Meldinger lagres ikke på noen server. De ligger i selve lenken du sender.",
-    "langMissing": "Denne setningen er ikke oversatt til dette språket ennå. Den engelske teksten vises."
+    "langMissing": "Denne setningen er ikke oversatt til dette språket ennå. Den engelske teksten vises.",
+    "print": "Skriv ut setningslisten",
+    "swap": "Bytt om språkene",
+    "sent": "Sendt",
+    "noResults": "Fant ingen setninger.",
+    "size.l": "Lengde",
+    "size.w": "Bredde",
+    "size.h": "Høyde (valgfritt)",
+    "email": "E-post",
+    "sms": "SMS",
+    "skip": "Gå til setningene",
+    "noscript": "NoBorder Talk trenger JavaScript. Vennligst slå det på, eller bruk den utskriftsvennlige setningslisten."
   }
 }
