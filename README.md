@@ -16,7 +16,7 @@ Most of the conversation behind a small order is the same everywhere: "What is t
 | Production takes {duration}. | 3 weeks | 생산 기간은 3주입니다. |
 
 - No AI credits, no API keys, no account. It costs nothing to run and nothing to use.
-- Numbers, money, dates, units, countries and currencies are formatted by the browser for each language (Intl API): US$1,500.50 is written "1.500,50 $" in German and "၁,၅၀၀.၅၀ US$" in Burmese.
+- Numbers, money, dates, units, countries and currencies are written for each language with Unicode CLDR data, the same in every browser: US$1,500.50 is written "1.500,50 $" in German and "၁,၅၀၀.၅၀ US$" in Burmese. Decimals you type are never rounded away.
 - Unit words follow each language's plural rules (one piece, 3 штуки, 20 штук).
 - The meaning cannot drift: a sentence about a deposit is always the same sentence about a deposit.
 
@@ -25,11 +25,11 @@ Most of the conversation behind a small order is the same everywhere: "What is t
 1. Choose your language and your partner's language, then tap sentences (159 sentences in 11 topics: greetings, product, quantity, price, samples, customization, production, payment, shipping, documents, after delivery).
 2. Fill in the numbers. You see the sentence in both languages before you send it.
 3. Press **Send** (or WhatsApp, Telegram, LINE, SMS, email, Copy). The text goes into your chat app in your partner's language, followed by your original and a link.
-4. Your partner reads it right away. If they open the link, NoBorder Talk shows the message in their language with suggested replies, already filled with the same numbers ("Can you make 20 pieces by 20 January?" → "Yes, we can make 20 pieces by 20 January.").
+4. Your partner reads it right away. If they open the link, NoBorder Talk shows the message in their language with suggested replies, already filled with the same numbers ("Can you make 20 pieces by January 20, 2027?" → "Yes, we can make 20 pieces by January 20, 2027.").
 
-The whole message is inside the link (`#m=…`, the part of a web address that browsers never send to a server). Nothing is stored on a server. Recent messages are kept only on your device, and you can clear them.
+The whole message is inside the link (`#m=…`, the part of a web address that browsers never send to a server). NoBorder Talk keeps no copy: the message goes to your partner through the chat app you choose. Recent messages are kept only on your device, and you can clear them.
 
-The app works offline after the first visit and can be installed on the home screen. A printable two-language phrase list is included for workshops without a smartphone at hand.
+After the first visit the app also works offline, in the languages you have used, and it can be installed on the home screen. A printable two-language phrase list is included for workshops without a smartphone at hand.
 
 ## Languages
 
@@ -52,14 +52,16 @@ Browsers do not all carry locale data for every language: Chrome, for example, h
 
 `npm run build` also writes ready-made downloads to `dist/downloads/`: one JSON file with all languages, CSV tables (one row per sentence, one column per language) and a ZIP of everything. The same files are on [nobordermarket.org/downloads](https://www.nobordermarket.org/downloads/).
 
-To render a sentence in your own code, use `src/render.js` (no dependencies):
+To render a sentence in your own code, use `src/render.js` (no dependencies). Give it the language pack with its locale data as `_intl`, as the build does:
 
 ```js
 import { render } from './src/render.js';
 const phrase = phrases.find((p) => p.id === 'price.unit_is');
-render('ko', ko, en, phrase, { money: [12, 'USD'], unit: 'piece' });
+render('ko', { ...ko, _intl: intlKo }, en, phrase, { money: [12, 'USD'], unit: 'piece' });
 // → "가격은 개당 US$12.00입니다."
 ```
+
+Without `_intl`, `render.js` falls back to the browser's Intl API, which lacks some languages.
 
 ## Run your own copy
 

@@ -39,13 +39,11 @@ const FIX = {
 };
 
 function samples(lang) {
-  // One number for every plural category the language uses.
+  // One number for every plural category the language uses (Filipino needs 4, 6 or 9 for "other").
   const pr = new Intl.PluralRules(lang);
   const out = {};
-  for (const n of [1, 2, 3, 5, 11, 21, 0, 101, 1000000, 1.5, 0.5, 2.5]) {
-    const c = pr.select(n);
-    if (!(c in out)) out[c] = n;
-  }
+  for (let n = 0; n <= 300; n++) { const c = pr.select(n); if (!(c in out)) out[c] = n; }
+  for (const n of [1000000, 0.5, 1.5, 2.5, 0.1, 1.1, 2.1]) { const c = pr.select(n); if (!(c in out)) out[c] = n; }
   return out;
 }
 
@@ -55,7 +53,16 @@ for (const c of codes) {
   const nf = new Intl.NumberFormat(n, { useGrouping: false });
   const digits = [...Array(10).keys()].map((d) => nf.format(d)).join('');
   const parts = new Intl.NumberFormat(n).formatToParts(1234567.5);
-  const sep = { d: (parts.find((p) => p.type === 'decimal') || {}).value || '.', g: (parts.find((p) => p.type === 'group') || {}).value || ',' };
+  const ints = parts.filter((p) => p.type === 'integer').map((p) => p.value.length);
+  const sep = {
+    d: (parts.find((p) => p.type === 'decimal') || {}).value || '.',
+    g: (parts.find((p) => p.type === 'group') || {}).value || ',',
+    // group sizes ("12,34,567" in Hindi: 3 then 2) and whether 1234 is grouped at all
+    g1: ints.length > 1 ? ints[ints.length - 1] : 3,
+    g2: ints.length > 2 ? ints[ints.length - 2] : (ints.length > 1 ? ints[ints.length - 1] : 3),
+    min: new Intl.NumberFormat(n).formatToParts(1234).some((p) => p.type === 'group') ? 1 : 2,
+  };
+  const nu = new Intl.NumberFormat(n).resolvedOptions().numberingSystem;
 
   // Money: one pattern ("{n} {c}") and each currency's symbol in this language.
   const mp = new Intl.NumberFormat(n, { style: 'currency', currency: 'USD' }).formatToParts(1234.5);
@@ -80,7 +87,12 @@ for (const c of codes) {
     const fn = new Intl.NumberFormat(c, { maximumFractionDigits: 1 });
     dur[u] = Object.fromEntries(Object.entries(samples(c)).map(([cat, n]) => [cat, f.format(n).replace(fn.format(n), '{n}')]));
   }
-  const unitTpl = (u, n) => new Intl.NumberFormat(c, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: 3 }).format(n).replace(new Intl.NumberFormat(c, { maximumFractionDigits: 3 }).format(n), '{n}');
+  // Weights: one short form per plural category too ("1 funt", "2 funty", "5 funtów").
+  const unitForms = (u) => {
+    const f = new Intl.NumberFormat(c, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: 3 });
+    const fn = new Intl.NumberFormat(c, { maximumFractionDigits: 3 });
+    return Object.fromEntries(Object.entries(samples(c)).map(([cat, k]) => [cat, f.format(k).replace(fn.format(k), '{n}')]));
+  };
   const symbol = (u) => (new Intl.NumberFormat(c, { style: 'unit', unit: u, unitDisplay: 'short' }).formatToParts(1).filter((p) => p.type === 'unit').map((p) => p.value).join('').trim()) || u;
 
   const region = new Intl.DisplayNames([c], { type: 'region' });
@@ -88,11 +100,12 @@ for (const c of codes) {
   const language = new Intl.DisplayNames([c], { type: 'language' });
   const data = {
     digits,
+    nu,
     num: sep,
     money: { p: pattern, s: symbols },
     date: { p: datePattern, m: months },
     dur,
-    unit: { kilogram: unitTpl('kilogram', 12), gram: unitTpl('gram', 500), pound: unitTpl('pound', 5) },
+    unit: { kilogram: unitForms('kilogram'), gram: unitForms('gram'), pound: unitForms('pound') },
     sym: { centimeter: symbol('centimeter'), meter: symbol('meter'), inch: symbol('inch') },
     region: Object.fromEntries(COUNTRIES.map((k) => [k, region.of(k) || k])),
     currency: Object.fromEntries(CURRENCIES.map((k) => [k, currency.of(k) || k])),

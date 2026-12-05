@@ -341,7 +341,7 @@
     "noHistory": "Wiadomości, które wyślesz lub otworzysz, pojawią się tutaj, tylko na tym urządzeniu.",
     "listen": "Odsłuchaj",
     "install": "Zainstaluj jako aplikację",
-    "offline": "Działa offline po pierwszej wizycie.",
+    "offline": "Po pierwszej wizycie działa też offline w językach, które były już używane.",
     "fill": "Wypełnij wszystkie pola.",
     "done": "Gotowe",
     "cancel": "Anuluj",
@@ -369,7 +369,7 @@
     "photoTip": "Wskazówka: zdjęcia kolorów, projektów, paragonów i pudełek wysyłaj w komunikatorze.",
     "about": "O aplikacji",
     "download": "Pobierz rozmówki",
-    "privacy": "Wiadomości nie są przechowywane na żadnym serwerze. Podróżują w linku, który wysyłasz.",
+    "privacy": "NoBorder Talk nie przechowuje żadnej kopii Twoich wiadomości. Podróżują w linku, który wysyłasz przez wybrany komunikator.",
     "langMissing": "To zdanie nie zostało jeszcze przetłumaczone na ten język. Wyświetlany jest tekst angielski.",
     "print": "Wydrukuj listę zdań",
     "swap": "Zamień języki",
@@ -381,6 +381,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Przejdź do zdań",
-    "noscript": "NoBorder Talk wymaga obsługi JavaScript. Włącz ją lub skorzystaj z listy zdań do druku."
+    "noscript": "NoBorder Talk wymaga obsługi JavaScript. Włącz ją w ustawieniach przeglądarki.",
+    "langOffline": "Ten język nie jest jeszcze zapisany na tym urządzeniu. Połącz się raz z internetem, aby go używać.",
+    "tooLong": "Ta wiadomość jest pełna. Wyślij ją, a potem zacznij nową."
   }
 }

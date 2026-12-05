@@ -319,7 +319,7 @@
   "noHistory": "Messages you send or open appear here, on this device only.",
   "listen": "Listen",
   "install": "Install as an app",
-  "offline": "Works offline after the first visit.",
+  "offline": "After the first visit, it also works offline in the languages you have used.",
   "fill": "Please fill in every field.",
   "done": "Done",
   "cancel": "Cancel",
@@ -347,7 +347,7 @@
   "photoTip": "Tip: send photos of colors, designs, receipts and boxes in your chat app.",
   "about": "About",
   "download": "Download the phrasebook",
-  "privacy": "Messages are not stored on any server. They travel inside the link you send.",
+  "privacy": "NoBorder Talk keeps no copy of your messages. They travel inside the link you send, through the chat app you choose.",
   "langMissing": "This sentence is not translated into this language yet. The English text is shown.",
   "print": "Print the phrase list",
   "swap": "Swap languages",
@@ -359,6 +359,8 @@
   "email": "Email",
   "sms": "SMS",
   "skip": "Skip to sentences",
-  "noscript": "NoBorder Talk needs JavaScript. Please turn it on, or use the printable phrase list."
+  "noscript": "NoBorder Talk needs JavaScript. Please turn it on in your browser settings.",
+  "langOffline": "This language is not saved on this device yet. Connect to the internet once to use it.",
+  "tooLong": "This message is full. Send it, then start a new one."
  }
 }

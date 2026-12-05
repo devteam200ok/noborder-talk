@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ".",
-  "g": ","
+  "g": ",",
+  "g1": 3,
+  "g2": 2,
+  "min": 1
  },
  "money": {
   "p": "{c}{n}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "{n} நாள்",
-   "other": "{n} நாட்கள்"
+   "other": "{n} நாட்கள்",
+   "one": "{n} நாள்"
   },
   "week": {
-   "one": "{n} வாரம்",
-   "other": "{n} வாரங்கள்"
+   "other": "{n} வாரங்கள்",
+   "one": "{n} வாரம்"
   },
   "month": {
-   "one": "{n} மாதம்",
-   "other": "{n} மாதங்கள்"
+   "other": "{n} மாதங்கள்",
+   "one": "{n} மாதம்"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} கி.",
-  "pound": "{n} பவு."
+  "kilogram": {
+   "other": "{n} kg",
+   "one": "{n} kg"
+  },
+  "gram": {
+   "other": "{n} கி.",
+   "one": "{n} கி."
+  },
+  "pound": {
+   "other": "{n} பவு.",
+   "one": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "செ.மீ.",

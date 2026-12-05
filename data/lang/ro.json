@@ -330,7 +330,7 @@
     "noHistory": "Mesajele pe care le trimiteți sau le deschideți apar aici, doar pe acest dispozitiv.",
     "listen": "Ascultați",
     "install": "Instalați ca aplicație",
-    "offline": "Funcționează offline după prima vizită.",
+    "offline": "După prima vizită, funcționează și offline în limbile pe care le-ați folosit.",
     "fill": "Vă rugăm să completați toate câmpurile.",
     "done": "Gata",
     "cancel": "Anulați",
@@ -358,7 +358,7 @@
     "photoTip": "Sfat: trimiteți în aplicația de chat fotografii cu culori, modele, chitanțe și cutii.",
     "about": "Despre",
     "download": "Descărcați ghidul de conversație",
-    "privacy": "Mesajele nu sunt stocate pe niciun server. Ele călătoresc în linkul pe care îl trimiteți.",
+    "privacy": "NoBorder Talk nu păstrează nicio copie a mesajelor dumneavoastră. Ele călătoresc în linkul pe care îl trimiteți, prin aplicația de chat pe care o alegeți.",
     "langMissing": "Această frază nu este încă tradusă în această limbă. Se afișează textul în engleză.",
     "print": "Imprimați lista de fraze",
     "swap": "Inversați limbile",
@@ -370,6 +370,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Treceți la fraze",
-    "noscript": "NoBorder Talk are nevoie de JavaScript. Vă rugăm să-l activați sau să folosiți lista de fraze pentru imprimare."
+    "noscript": "NoBorder Talk are nevoie de JavaScript. Vă rugăm să-l activați din setările browserului.",
+    "langOffline": "Această limbă nu este încă salvată pe acest dispozitiv. Conectați-vă o dată la internet pentru a o folosi.",
+    "tooLong": "Acest mesaj este plin. Trimiteți-l, apoi începeți unul nou."
   }
 }

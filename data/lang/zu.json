@@ -319,7 +319,7 @@
     "noHistory": "Imilayezo oyithumelayo noma oyivulayo ivela lapha, kule divayisi kuphela.",
     "listen": "Lalela",
     "install": "Faka njenge-app",
-    "offline": "Isebenza ngaphandle kwe-inthanethi ngemva kokuvakasha kokuqala.",
+    "offline": "Ngemva kokuvakasha kokuqala, iphinde isebenze ngaphandle kwe-inthanethi ngezilimi osuzisebenzisile.",
     "fill": "Sicela ugcwalise zonke izinkambu.",
     "done": "Kuqediwe",
     "cancel": "Khansela",
@@ -347,7 +347,7 @@
     "photoTip": "Ithiphu: thumela izithombe zemibala, amadizayini, amarisidi namabhokisi ku-app yakho yokuxoxa.",
     "about": "Mayelana ne-app",
     "download": "Landa incwadi yemisho",
-    "privacy": "Imilayezo ayigcinwa kunoma iyiphi iseva. Ihamba ngaphakathi kwesixhumanisi osithumelayo.",
+    "privacy": "I-NoBorder Talk ayigcini ikhophi yemilayezo yakho. Ihamba ngaphakathi kwesixhumanisi osithumelayo, nge-app yokuxoxa oyikhethayo.",
     "langMissing": "Lo musho awukahunyushelwa kulolu limi. Kuboniswa umbhalo wesiNgisi.",
     "print": "Phrinta uhlu lwemisho",
     "swap": "Shintshanisa izilimi",
@@ -359,6 +359,8 @@
     "email": "I-imeyili",
     "sms": "SMS",
     "skip": "Yeqela emishweni",
-    "noscript": "I-NoBorder Talk idinga i-JavaScript. Sicela uyivule, noma usebenzise uhlu lwemisho olungaphrintwa."
+    "noscript": "I-NoBorder Talk idinga i-JavaScript. Sicela uyivule ezilungiselelweni zesiphequluli sakho.",
+    "langOffline": "Lolu limi alukagcinwa kule divayisi. Xhuma ku-inthanethi kanye ukuze ulusebenzise.",
+    "tooLong": "Lo mlayezo usugcwele. Wuthumele, bese uqala omusha."
   }
 }

@@ -2,7 +2,7 @@
 // any chat app, and your partner reads it in their own language. No server,
 // no AI, no account: the message travels inside the link (#m=…) and the
 // history stays on this device.
-import { render, renderParts, encodeMessage, decodeMessage, cleanValues, isComplete, validValue, parseNum, unitSymbol, regionName, currencyName, languageName, formatDate, MAX_ITEMS, UNITS_DURATION, UNITS_WEIGHT, UNITS_SIZE, COUNTRIES, CURRENCIES } from './render.js';
+import { render, renderParts, encodeMessage, decodeMessage, cleanValues, isComplete, validValue, parseNum, unitSymbol, regionName, currencyName, languageName, formatDate, MAX_ITEMS, MAX_CODE, MEASURED, UNITS_DURATION, UNITS_WEIGHT, UNITS_SIZE, COUNTRIES, CURRENCIES } from './render.js';
 import { icon } from './icons.js';
 
 const CFG = JSON.parse(document.getElementById('cfg').textContent);
@@ -52,13 +52,29 @@ const COUNTRY_CURRENCY = { US: 'USD', GB: 'GBP', ES: 'EUR', MX: 'MXN', BR: 'BRL'
 const D = { phrases: [], byN: new Map(), byId: new Map(), enums: {}, cats: [] };
 const PK = {};
 const loadJSON = (p) => fetch(`/${p}?v=${CFG.v}`).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
+// Loads language packs. Returns false when one could not be loaded (offline
+// and never saved on this device): the caller keeps the previous language.
 async function ensure(...codes) {
-  await Promise.all(codes.filter((c) => c && !PK[c]).map(async (c) => {
-    try { PK[c] = await loadJSON(`lang/${LANG[c] ? c : 'en'}.json`); } catch { PK[c] = PK.en; toast(T(S.me, 'offline')); }
+  let ok = true;
+  await Promise.all(codes.filter((c) => c && LANG[c] && !PK[c]).map(async (c) => {
+    try { PK[c] = await loadJSON(`lang/${c}.json`); } catch { ok = false; }
   }));
+  return ok;
+}
+// Keeps the pages and language packs in use for offline use (see sw.js).
+async function keepOffline() {
+  if (!('caches' in window) || !('serviceWorker' in navigator)) return;
+  try {
+    await navigator.serviceWorker.ready;
+    const c = await caches.open('nbt-data');
+    const pages = [...new Set([S.me, S.them])].map((x) => (x === 'en' ? '/' : `/${x}/`));
+    const data = ['/phrases.json', ...[...new Set(['en', S.me, S.them])].map((x) => `/lang/${x}.json`)];
+    await Promise.all([...pages.map(async (u) => { const r = await fetch(u); if (r.ok) await c.put(u, r); }),
+      ...data.map(async (u) => { const r = await fetch(`${u}?v=${CFG.v}`); if (r.ok) await c.put(u, r); })]);
+  } catch { /* offline or storage full: try again next time */ }
 }
 const T = (code, key) => (PK[code] && PK[code].ui && PK[code].ui[key]) || (PK.en && PK.en.ui[key]) || key;
-const say = (code, it) => render(code, PK[code] || PK.en, PK.en, D.byN.get(it.n), it.v || {});
+const say = (code, it, opts) => render(code, PK[code] || PK.en, PK.en, D.byN.get(it.n), it.v || {}, opts);
 const parts = (code, it) => renderParts(code, PK[code] || PK.en, PK.en, D.byN.get(it.n), it.v || {});
 const catName = (code, c) => (PK[code] && PK[code].cat && PK[code].cat[c]) || PK.en.cat[c] || c;
 const enumName = (code, key) => { const v = (PK[code] && PK[code].enum && PK[code].enum[key]) ?? PK.en.enum[key]; return typeof v === 'object' ? v.name : v; };
@@ -111,7 +127,7 @@ function tplNodes(code, p, values) {
   return renderParts(code, PK[code] || PK.en, PK.en, p, values || {}).map((x) => {
     if (!x.type) return x.s;
     if (x.empty) return el('span', { class: 'slot' }, T(code, `v.${x.type}`));
-    return el('span', { class: x.type === 'text' ? 'val typed' : 'val', title: x.type === 'text' ? T(code, 'notTranslated') : null }, x.s);
+    return el('span', { class: x.type === 'text' ? 'val typed' : 'val', dir: x.type === 'text' ? 'auto' : null, title: x.type === 'text' ? T(code, 'notTranslated') : null }, x.s);
   });
 }
 
@@ -196,8 +212,12 @@ function selectEl(id, groups, value, placeholder) {
 function numEl(id, value, mode = 'decimal', label) {
   return el('input', { id, type: 'text', inputmode: mode, autocomplete: 'off', enterkeyhint: 'done', value: value ?? '', 'aria-label': label || null, class: 'num' });
 }
-const shownNum = (n) => (typeof n === 'number' ? String(n) : '');
-const MEASURED = ['kilogram', 'meter'];
+// A number put back into an input field, written the way parseNum reads it
+// in this language ("0,125" in German, never "0.125", which reads as 125).
+const shownNum = (n) => {
+  if (typeof n !== 'number') return '';
+  try { return new Intl.NumberFormat(S.me, { useGrouping: false, maximumFractionDigits: 6 }).format(n); } catch { return String(n); }
+};
 
 function fieldFor(name, type, vals, upd) {
   const id = `f_${name}`;
@@ -352,7 +372,8 @@ function openFill(p, values, done, isEdit = false) {
 
 function onFillSubmit(e) {
   const btn = e.submitter;
-  if (!fillCtx || !btn || btn.value !== 'ok') { fillCtx = null; return; }
+  // Enter in a field submits with "Add" (the only submit button); Cancel is a plain button.
+  if (!fillCtx || (btn && btn.value !== 'ok')) { fillCtx = null; return; }
   const { p, vals, done } = fillCtx;
   if (!isComplete(p, vals, D.enums)) {
     e.preventDefault();
@@ -375,7 +396,8 @@ function choose(n, prefill) {
 
 function addItem(it) {
   if (S.sent) { S.msg = []; S.sent = false; }
-  if (S.msg.length >= MAX_ITEMS) return;
+  const next = [...S.msg, it];
+  if (next.length > MAX_ITEMS || encodeMessage({ from: S.me, to: S.them, items: next }).length > MAX_CODE) { toast(T(S.me, 'tooLong')); return; }
   S.msg.push(it);
   saveDraft();
   renderMsg();
@@ -422,8 +444,9 @@ function renderMsg() {
 function sharePayload() {
   const code = encodeMessage({ from: S.me, to: S.them, items: S.msg });
   const link = `${location.origin}${S.them === 'en' ? '/' : `/${S.them}/`}#m=${code}`;
-  let body = S.msg.map((it) => say(S.them, it)).join('\n');
-  if (S.them !== S.me) body += `\n\n(${native(S.me)})\n${S.msg.map((it) => say(S.me, it)).join('\n')}`;
+  const iso = { isolate: true };
+  let body = S.msg.map((it) => say(S.them, it, iso)).join('\n');
+  if (S.them !== S.me) body += `\n\n(${native(S.me)})\n${S.msg.map((it) => say(S.me, it, iso)).join('\n')}`;
   const label = T(S.them, 'openLink');
   return { body, link, label, text: `${body}\n\n${label}: ${link}` };
 }
@@ -481,12 +504,25 @@ function openSheet(open) {
 }
 
 // ---------- received messages ----------
+// The message code leaves the address bar at once (so nothing else on the page
+// can see it) but stays in this tab until the message has been shown, so a
+// failed load can be retried with a reload.
 function readHash() {
   const m = /^#m=([A-Za-z0-9_-]+)$/.exec(location.hash);
-  if (!m) return null;
-  history.replaceState(null, '', location.pathname);
-  try { return decodeMessage(m[1]); } catch { return null; }
+  let code = m ? m[1] : '';
+  if (m) {
+    history.replaceState(null, '', location.pathname);
+    try { sessionStorage.setItem('nbt.pending', code); } catch { /* private mode */ }
+  } else {
+    try { code = sessionStorage.getItem('nbt.pending') || ''; } catch { code = ''; }
+  }
+  if (!code) return null;
+  try { return decodeMessage(code); } catch { try { sessionStorage.removeItem('nbt.pending'); } catch { /* ignore */ } return null; }
 }
+const shown = () => { try { sessionStorage.removeItem('nbt.pending'); } catch { /* ignore */ } };
+// The partner of a received message: its sender, or, when I open a link I sent
+// myself, the person I sent it to.
+const partnerOf = (m) => (m.from === S.me && LANG[m.to] ? m.to : m.from);
 // Links from shops: #to=km opens the app with the partner's language chosen.
 function readTo() {
   const m = /^#to=([A-Za-z]{2,3}(?:-[A-Za-z]{2,4})?)$/.exec(location.hash);
@@ -522,7 +558,7 @@ function showInbox(m, save = true) {
     el('div', { class: 'inbox-hd' },
       el('div', { class: 'inbox-t' },
         el('h2', {}, icon('inbox'), T(S.me, 'received')),
-        el('p', { class: 'pair' }, `${native(m.from)} → ${native(S.me)}`)),
+        el('p', { class: 'pair' }, `${native(m.from)} ${dirOf(S.me) === 'rtl' ? '←' : '→'} ${native(S.me)}`)),
       el('button', { type: 'button', class: 'icon-btn', 'aria-label': T(S.me, 'done'), onclick: () => { S.inbox = null; box.hidden = true; applyUI(); } }, icon('x'))),
     el('ol', { class: 'bubbles' }, items.map((it) => el('li', { class: 'bubble' },
       el('p', { class: 'b-me', lang: S.me, dir: dirOf(S.me) }, tplNodes(S.me, D.byN.get(it.n), it.v)),
@@ -639,20 +675,22 @@ function speak(text, code) {
 // ---------- start ----------
 async function setMe(code) {
   if (!LANG[code]) return;
+  if (!(await ensure(code))) { toast(T(S.me, 'langOffline')); fillLangSelects(); return; }
   S.me = code;
   store.set('me', code);
-  await ensure(code);
   history.replaceState(null, '', code === 'en' ? '/' : `/${code}/`);
   refresh();
+  keepOffline();
 }
 async function setThem(code) {
   if (!LANG[code]) return;
+  if (!(await ensure(code))) { toast(T(S.me, 'langOffline')); fillLangSelects(); return; }
   S.them = code;
   store.set('them', code);
-  await ensure(code);
   S.sent = false;
   saveDraft();
   refresh();
+  keepOffline();
 }
 function refresh() {
   applyUI();
@@ -670,10 +708,11 @@ async function onHash() {
   if (to) { await setThem(to); return; }
   const m = readHash();
   if (!m) return;
-  if (LANG[m.from]) { S.them = m.from; store.set('them', m.from); }
-  await ensure(S.them);
+  const partner = partnerOf(m);
+  if (LANG[partner] && partner !== S.me && (await ensure(partner, m.from))) { S.them = partner; store.set('them', partner); }
   refresh();
   showInbox(m);
+  shown();
   scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -681,12 +720,16 @@ async function start() {
   const presetThem = readTo();
   const incoming = readHash();
   const saved = store.get('me', null);
-  const page = CFG.page;
-  const explicit = location.pathname !== '/' && LANG[page];
+  // The language in the address (/km/), not the page's own: offline, a saved
+  // copy of another page may be shown for this address.
+  const seg = decodeURIComponent(location.pathname.split('/')[1] || '');
+  const page = LANG[seg] ? seg : 'en';
+  const explicit = location.pathname !== '/' && !!LANG[seg];
   if (incoming) S.me = saved && LANG[saved] ? saved : (LANG[incoming.to] ? incoming.to : (explicit ? page : detect()));
   else S.me = explicit ? page : (saved && LANG[saved] ? saved : detect());
   const draft = store.get('draft', null);
-  S.them = incoming && LANG[incoming.from] ? incoming.from : (presetThem || (LANG[store.get('them', '')] ? store.get('them', '') : (draft && LANG[draft.them] ? draft.them : 'en')));
+  const fromLink = incoming ? partnerOf(incoming) : '';
+  S.them = fromLink && LANG[fromLink] && fromLink !== S.me ? fromLink : (presetThem || (LANG[store.get('them', '')] ? store.get('them', '') : (draft && LANG[draft.them] ? draft.them : 'en')));
   if (presetThem) store.set('them', presetThem);
 
   const [data] = await Promise.all([loadJSON('phrases.json'), ensure('en')]);
@@ -695,20 +738,26 @@ async function start() {
   D.cats = data.categories;
   for (const p of D.phrases) { D.byN.set(p.n, p); D.byId.set(p.id, p); }
   indexPhrases();
-  await ensure(S.me, S.them);
+  // A language that is not on this device and cannot be loaded (offline): say so, use English.
+  if (!(await ensure(S.me))) { S.me = 'en'; toast(T('en', 'langOffline')); }
+  if (!(await ensure(S.them))) S.them = 'en';
+  if (incoming) await ensure(incoming.from);
   if (draft && Array.isArray(draft.msg)) {
     S.msg = draft.msg.filter((it) => it && D.byN.has(it.n)).map((it) => ({ n: it.n, v: cleanValues(D.byN.get(it.n), it.v, D.enums) })).slice(0, MAX_ITEMS);
     S.sent = !!draft.sent;
   }
-  if (incoming) store.set('them', S.them);
+  if (incoming && S.them !== S.me) store.set('them', S.them);
+  // Remember the language this person uses, so a link they sent themselves opens on their side.
+  store.set('me', S.me);
   // Keep the address in step with the language shown, so a reload keeps it.
   const path = S.me === 'en' ? '/' : `/${S.me}/`;
   if (location.pathname !== path) history.replaceState(null, '', path + (location.hash === '#print' ? '#print' : ''));
   refresh();
-  if (incoming) showInbox(incoming);
+  if (incoming) { showInbox(incoming); shown(); }
   if (location.hash === '#print') showPrint(true);
   bind();
   document.body.classList.add('ready');
+  keepOffline();
 }
 
 function bind() {
@@ -716,9 +765,9 @@ function bind() {
   $('#them').addEventListener('change', (e) => setThem(e.target.value));
   $('#swap').addEventListener('click', async () => {
     const a = S.me; const b = S.them;
+    if (!(await ensure(a, b))) { toast(T(S.me, 'langOffline')); return; }
     S.me = b; S.them = a;
     store.set('me', b); store.set('them', a);
-    await ensure(a, b);
     history.replaceState(null, '', b === 'en' ? '/' : `/${b}/`);
     refresh();
   });
@@ -727,6 +776,7 @@ function bind() {
   $('#q').addEventListener('input', (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value; renderList(); }, 120); });
   $('#list').addEventListener('click', (e) => { const b = e.target.closest('.ph'); if (b) choose(Number(b.dataset.n)); });
   $('#fillForm').addEventListener('submit', onFillSubmit);
+  $('#fillCancel').addEventListener('click', () => $('#fill').close('cancel'));
   $('#fill').addEventListener('close', () => { fillCtx = null; });
   $('#barBtn').addEventListener('click', () => openSheet(true));
   $('#composeClose').addEventListener('click', () => openSheet(false));

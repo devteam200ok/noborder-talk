@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": "."
+  "g": ".",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{n} {c}",
@@ -89,25 +93,37 @@
  },
  "dur": {
   "day": {
-   "one": "{n} zi",
    "few": "{n} zile",
+   "one": "{n} zi",
    "other": "{n} de zile"
   },
   "week": {
-   "one": "{n} săptămână",
    "few": "{n} săptămâni",
+   "one": "{n} săptămână",
    "other": "{n} de săptămâni"
   },
   "month": {
-   "one": "{n} lună",
    "few": "{n} luni",
+   "one": "{n} lună",
    "other": "{n} de luni"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "few": "{n} kg",
+   "one": "{n} kg",
+   "other": "{n} kg"
+  },
+  "gram": {
+   "few": "{n} g",
+   "one": "{n} g",
+   "other": "{n} g"
+  },
+  "pound": {
+   "few": "{n} lb",
+   "one": "{n} lb",
+   "other": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "cm",

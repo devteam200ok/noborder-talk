@@ -308,7 +308,7 @@
     "noHistory": "您发送或打开过的消息会显示在这里，仅限本设备。",
     "listen": "朗读",
     "install": "安装为应用",
-    "offline": "首次访问后即可离线使用。",
+    "offline": "首次访问后，您用过的语言也可以离线使用。",
     "fill": "请填写所有字段。",
     "done": "完成",
     "cancel": "取消",
@@ -336,7 +336,7 @@
     "photoTip": "提示：颜色、设计、收据和箱子的照片请在聊天软件中发送。",
     "about": "关于",
     "download": "下载短语手册",
-    "privacy": "消息不会存储在任何服务器上，而是包含在您发送的链接中。",
+    "privacy": "NoBorder Talk 不会保留您的消息副本。消息包含在您发送的链接中，通过您选择的聊天软件传递。",
     "langMissing": "此句尚未翻译成该语言，显示的是英文原文。",
     "print": "打印句子列表",
     "swap": "互换语言",
@@ -348,6 +348,8 @@
     "email": "电子邮件",
     "sms": "短信",
     "skip": "跳到句子列表",
-    "noscript": "NoBorder Talk 需要 JavaScript。请开启 JavaScript，或使用可打印的句子列表。"
+    "noscript": "NoBorder Talk 需要 JavaScript。请在浏览器设置中开启 JavaScript。",
+    "langOffline": "此语言尚未保存在本设备上。请联网一次后即可使用。",
+    "tooLong": "这条消息已满。请先发送，再开始一条新消息。"
   }
 }

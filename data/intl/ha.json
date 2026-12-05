@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ".",
-  "g": ","
+  "g": ",",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{c} {n}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "rana {n}",
-   "other": "ranaku {n}"
+   "other": "ranaku {n}",
+   "one": "rana {n}"
   },
   "week": {
-   "one": "mako {n}",
-   "other": "makonni {n}"
+   "other": "makonni {n}",
+   "one": "mako {n}"
   },
   "month": {
-   "one": "wata {n}",
-   "other": "watanni {n}"
+   "other": "watanni {n}",
+   "one": "wata {n}"
   }
  },
  "unit": {
-  "kilogram": "kg {n}",
-  "gram": "g {n}",
-  "pound": "lb {n}"
+  "kilogram": {
+   "other": "kg {n}",
+   "one": "kg {n}"
+  },
+  "gram": {
+   "other": "g {n}",
+   "one": "g {n}"
+  },
+  "pound": {
+   "other": "lb {n}",
+   "one": "lb {n}"
+  }
  },
  "sym": {
   "centimeter": "sm",

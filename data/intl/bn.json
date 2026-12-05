@@ -1,8 +1,12 @@
 {
  "digits": "০১২৩৪৫৬৭৮৯",
+ "nu": "beng",
  "num": {
   "d": ".",
-  "g": ","
+  "g": ",",
+  "g1": 3,
+  "g2": 2,
+  "min": 1
  },
  "money": {
   "p": "{n} {c}",
@@ -102,9 +106,18 @@
   }
  },
  "unit": {
-  "kilogram": "{n} কেজি",
-  "gram": "{n} গ্রাম",
-  "pound": "{n} lb"
+  "kilogram": {
+   "one": "{n} কেজি",
+   "other": "{n} কেজি"
+  },
+  "gram": {
+   "one": "{n}গ্রাম",
+   "other": "{n} গ্রাম"
+  },
+  "pound": {
+   "one": "{n} পাউন্ড",
+   "other": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "সেমি",

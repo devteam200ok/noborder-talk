@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": " "
+  "g": " ",
+  "g1": 3,
+  "g2": 3,
+  "min": 2
  },
  "money": {
   "p": "{n} {c}",
@@ -89,28 +93,43 @@
  },
  "dur": {
   "day": {
+   "many": "{n} dni",
    "one": "{n} dzień",
    "few": "{n} dni",
-   "many": "{n} dni",
    "other": "{n} dnia"
   },
   "week": {
+   "many": "{n} tygodni",
    "one": "{n} tydzień",
    "few": "{n} tygodnie",
-   "many": "{n} tygodni",
    "other": "{n} tygodnia"
   },
   "month": {
+   "many": "{n} miesięcy",
    "one": "{n} miesiąc",
    "few": "{n} miesiące",
-   "many": "{n} miesięcy",
    "other": "{n} miesiąca"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} funtów"
+  "kilogram": {
+   "many": "{n} kg",
+   "one": "{n} kg",
+   "few": "{n} kg",
+   "other": "{n} kg"
+  },
+  "gram": {
+   "many": "{n} g",
+   "one": "{n} g",
+   "few": "{n} g",
+   "other": "{n} g"
+  },
+  "pound": {
+   "many": "{n} funtów",
+   "one": "{n} funt",
+   "few": "{n} funty",
+   "other": "{n} funta"
+  }
  },
  "sym": {
   "centimeter": "cm",

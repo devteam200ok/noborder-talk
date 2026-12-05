@@ -319,7 +319,7 @@
     "noHistory": "Az elküldött vagy megnyitott üzeneteid itt jelennek meg, csak ezen az eszközön.",
     "listen": "Meghallgatás",
     "install": "Telepítés alkalmazásként",
-    "offline": "Az első látogatás után internet nélkül is működik.",
+    "offline": "Az első látogatás után internet nélkül is működik azokon a nyelveken, amelyeket már használtál.",
     "fill": "Tölts ki minden mezőt.",
     "done": "Kész",
     "cancel": "Mégse",
@@ -347,7 +347,7 @@
     "photoTip": "Tipp: a színekről, tervekről, nyugtákról és dobozokról a csevegőalkalmazásban küldj fotót.",
     "about": "Névjegy",
     "download": "A mondatgyűjtemény letöltése",
-    "privacy": "Az üzeneteket semmilyen szerver nem tárolja. Az általad küldött linkben utaznak.",
+    "privacy": "A NoBorder Talk nem őriz meg másolatot az üzeneteidről. Az általad küldött linkben utaznak, a választott csevegőalkalmazásodon keresztül.",
     "langMissing": "Ez a mondat még nincs lefordítva erre a nyelvre. Az angol szöveg látható.",
     "print": "A mondatlista nyomtatása",
     "swap": "Nyelvek felcserélése",
@@ -359,6 +359,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Ugrás a mondatokhoz",
-    "noscript": "A NoBorder Talk működéséhez JavaScript szükséges. Kapcsold be, vagy használd a nyomtatható mondatlistát."
+    "noscript": "A NoBorder Talk működéséhez JavaScript szükséges. Kapcsold be a böngésződ beállításaiban.",
+    "langOffline": "Ez a nyelv még nincs elmentve ezen az eszközön. Csatlakozz egyszer az internethez, hogy használhasd.",
+    "tooLong": "Ez az üzenet megtelt. Küldd el, aztán kezdj egy újat."
   }
 }

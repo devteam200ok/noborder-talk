@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": " "
+  "g": " ",
+  "g1": 3,
+  "g2": 3,
+  "min": 2
  },
  "money": {
   "p": "{n} {c}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "{n} ден",
-   "other": "{n} дни"
+   "other": "{n} дни",
+   "one": "{n} ден"
   },
   "week": {
-   "one": "{n} седмица",
-   "other": "{n} седмици"
+   "other": "{n} седмици",
+   "one": "{n} седмица"
   },
   "month": {
-   "one": "{n} месец",
-   "other": "{n} месеца"
+   "other": "{n} месеца",
+   "one": "{n} месец"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "other": "{n} kg",
+   "one": "{n} kg"
+  },
+  "gram": {
+   "other": "{n} g",
+   "one": "{n} g"
+  },
+  "pound": {
+   "other": "{n} lb",
+   "one": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "cm",

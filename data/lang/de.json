@@ -319,7 +319,7 @@
     "noHistory": "Nachrichten, die Sie senden oder öffnen, erscheinen hier – nur auf diesem Gerät.",
     "listen": "Anhören",
     "install": "Als App installieren",
-    "offline": "Funktioniert nach dem ersten Besuch auch offline.",
+    "offline": "Nach dem ersten Besuch funktioniert es auch offline in den Sprachen, die Sie verwendet haben.",
     "fill": "Bitte füllen Sie alle Felder aus.",
     "done": "Fertig",
     "cancel": "Abbrechen",
@@ -347,7 +347,7 @@
     "photoTip": "Tipp: Senden Sie Fotos von Farben, Designs, Belegen und Kartons in Ihrer Chat-App.",
     "about": "Über die App",
     "download": "Sprachführer herunterladen",
-    "privacy": "Nachrichten werden auf keinem Server gespeichert. Sie sind in dem Link enthalten, den Sie senden.",
+    "privacy": "NoBorder Talk speichert keine Kopie Ihrer Nachrichten. Diese reisen in dem Link, den Sie senden, über die Chat-App Ihrer Wahl.",
     "langMissing": "Dieser Satz ist noch nicht in diese Sprache übersetzt. Der englische Text wird angezeigt.",
     "print": "Satzliste drucken",
     "swap": "Sprachen tauschen",
@@ -359,6 +359,8 @@
     "email": "E-Mail",
     "sms": "SMS",
     "skip": "Zu den Sätzen springen",
-    "noscript": "NoBorder Talk benötigt JavaScript. Bitte aktivieren Sie es oder nutzen Sie die druckbare Satzliste."
+    "noscript": "NoBorder Talk benötigt JavaScript. Bitte aktivieren Sie es in den Einstellungen Ihres Browsers.",
+    "langOffline": "Diese Sprache ist auf diesem Gerät noch nicht gespeichert. Verbinden Sie sich einmal mit dem Internet, um sie zu nutzen.",
+    "tooLong": "Diese Nachricht ist voll. Senden Sie sie und beginnen Sie dann eine neue."
   }
 }

@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": " "
+  "g": " ",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{n} {c}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "{n} päivä",
-   "other": "{n} päivää"
+   "other": "{n} päivää",
+   "one": "{n} päivä"
   },
   "week": {
-   "one": "{n} viikko",
-   "other": "{n} viikkoa"
+   "other": "{n} viikkoa",
+   "one": "{n} viikko"
   },
   "month": {
-   "one": "{n} kuukausi",
-   "other": "{n} kuukautta"
+   "other": "{n} kuukautta",
+   "one": "{n} kuukausi"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "other": "{n} kg",
+   "one": "{n} kg"
+  },
+  "gram": {
+   "other": "{n} g",
+   "one": "{n} g"
+  },
+  "pound": {
+   "other": "{n} lb",
+   "one": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "cm",

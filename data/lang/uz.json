@@ -319,7 +319,7 @@
     "noHistory": "Siz yuborgan yoki ochgan xabarlar shu yerda koʻrinadi, faqat shu qurilmada.",
     "listen": "Tinglash",
     "install": "Ilova sifatida oʻrnatish",
-    "offline": "Birinchi kirishdan keyin internetsiz ishlaydi.",
+    "offline": "Birinchi kirishdan keyin u siz foydalangan tillarda internetsiz ham ishlaydi.",
     "fill": "Iltimos, barcha maydonlarni toʻldiring.",
     "done": "Tayyor",
     "cancel": "Bekor qilish",
@@ -347,7 +347,7 @@
     "photoTip": "Maslahat: ranglar, dizaynlar, cheklar va qutilarning rasmlarini chat ilovangizda yuboring.",
     "about": "Ilova haqida",
     "download": "Soʻzlashgichni yuklab olish",
-    "privacy": "Xabarlar hech qanday serverda saqlanmaydi. Ular siz yuborgan havola ichida boradi.",
+    "privacy": "NoBorder Talk xabarlaringizning hech qanday nusxasini saqlamaydi. Ular siz yuborgan havola ichida, siz tanlagan chat ilovasi orqali boradi.",
     "langMissing": "Bu jumla hali bu tilga tarjima qilinmagan. Inglizcha matn koʻrsatilmoqda.",
     "print": "Jumlalar roʻyxatini chop etish",
     "swap": "Tillarning oʻrnini almashtirish",
@@ -359,6 +359,8 @@
     "email": "Elektron pochta",
     "sms": "SMS",
     "skip": "Jumlalarga oʻtish",
-    "noscript": "NoBorder Talk ishlashi uchun JavaScript kerak. Iltimos, uni yoqing yoki chop etish uchun jumlalar roʻyxatidan foydalaning."
+    "noscript": "NoBorder Talk ishlashi uchun JavaScript kerak. Iltimos, uni brauzer sozlamalarida yoqing.",
+    "langOffline": "Bu til hali bu qurilmada saqlanmagan. Undan foydalanish uchun bir marta internetga ulaning.",
+    "tooLong": "Bu xabar toʻldi. Uni yuboring, soʻng yangisini boshlang."
   }
 }

@@ -308,7 +308,7 @@
     "noHistory": "Tin nhắn bạn gửi hoặc mở sẽ hiện ở đây, chỉ trên thiết bị này.",
     "listen": "Nghe",
     "install": "Cài đặt như ứng dụng",
-    "offline": "Dùng được khi không có mạng sau lần truy cập đầu tiên.",
+    "offline": "Sau lần truy cập đầu tiên, ứng dụng cũng dùng được khi không có mạng với các ngôn ngữ bạn đã dùng.",
     "fill": "Vui lòng điền tất cả các ô.",
     "done": "Xong",
     "cancel": "Hủy",
@@ -336,7 +336,7 @@
     "photoTip": "Mẹo: gửi ảnh màu sắc, thiết kế, biên lai và thùng hàng qua ứng dụng chat của bạn.",
     "about": "Giới thiệu",
     "download": "Tải sổ tay mẫu câu",
-    "privacy": "Tin nhắn không được lưu trên bất kỳ máy chủ nào. Tin nhắn nằm trong đường link bạn gửi.",
+    "privacy": "NoBorder Talk không lưu bản sao tin nhắn của bạn. Tin nhắn đi bên trong đường link bạn gửi, qua ứng dụng chat bạn chọn.",
     "langMissing": "Câu này chưa được dịch sang ngôn ngữ này. Đang hiển thị bản tiếng Anh.",
     "print": "In danh sách mẫu câu",
     "swap": "Hoán đổi ngôn ngữ",
@@ -348,6 +348,8 @@
     "email": "Email",
     "sms": "SMS",
     "skip": "Chuyển đến danh sách câu",
-    "noscript": "NoBorder Talk cần JavaScript. Vui lòng bật JavaScript hoặc dùng danh sách mẫu câu để in."
+    "noscript": "NoBorder Talk cần JavaScript. Vui lòng bật JavaScript trong phần cài đặt trình duyệt.",
+    "langOffline": "Ngôn ngữ này chưa được lưu trên thiết bị này. Hãy kết nối internet một lần để sử dụng.",
+    "tooLong": "Tin nhắn này đã đầy. Hãy gửi đi, rồi bắt đầu một tin nhắn mới."
   }
 }

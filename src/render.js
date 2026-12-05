@@ -1,12 +1,19 @@
 // Turns a phrase + values into a sentence in any language. Shared by the app,
-// the build (downloads) and the tests. No dependencies: numbers, money, dates,
-// units, countries and currencies are formatted by the Intl API of the browser.
+// the build (downloads) and the tests. No dependencies. Values are written
+// with Unicode CLDR data: country, currency and month names, dates, durations
+// and units come from the "_intl" block of each built language pack (see
+// scripts/intl.mjs); numbers and money use the browser's Intl when it knows
+// the language, else "_intl" as well.
 
 export const VERSION = 1;
 export const MAX_ITEMS = 30;
 export const UNITS_DURATION = ['day', 'week', 'month'];
 export const UNITS_WEIGHT = ['kilogram', 'gram', 'pound'];
 export const UNITS_SIZE = ['centimeter', 'meter', 'inch'];
+// Quantities in these units may have decimals; pieces, boxes … are whole numbers.
+export const MEASURED = ['kilogram', 'meter'];
+// The longest message code a link may carry (the app stops adding sentences before it).
+export const MAX_CODE = 7000;
 // The app's languages, in the order of the language menus.
 export const LANGUAGES = ['en', 'es', 'pt', 'fr', 'de', 'it', 'nl', 'pl', 'ro', 'cs', 'hu', 'el', 'sv', 'da', 'fi', 'nb', 'ru', 'uk', 'bg', 'tr', 'ar', 'he', 'fa', 'ur', 'hi', 'bn', 'ta', 'te', 'mr', 'ne', 'si', 'id', 'ms', 'fil', 'th', 'vi', 'km', 'lo', 'my', 'zh-Hans', 'zh-Hant', 'ja', 'ko', 'mn', 'kk', 'uz', 'ka', 'sw', 'am', 'ha', 'yo', 'zu'];
 // Countries and currencies offered in the app (names come from Unicode CLDR).
@@ -20,43 +27,74 @@ function memo(key, make) {
   }
   return cache.get(key);
 }
+const I = (pack) => (pack && pack._intl) || null;
 // English uses international English for numbers and money: "US$12.00", not "$12.00".
 const numLocale = (lang) => (lang === 'en' ? 'en-001' : lang);
 const nf = (lang, o = {}) => memo(`nf|${lang}|${JSON.stringify(o)}`, () => new Intl.NumberFormat(numLocale(lang), o)) || memo(`nf|en|${JSON.stringify(o)}`, () => new Intl.NumberFormat('en-001', o));
 const pr = (lang) => memo(`pr|${lang}`, () => new Intl.PluralRules(lang)) || memo('pr|en', () => new Intl.PluralRules('en'));
 const dn = (lang, type) => memo(`dn|${lang}|${type}`, () => new Intl.DisplayNames([lang], { type }));
+const plural = (lang, n) => { try { return pr(lang).select(Number(n)); } catch { return 'other'; } };
+const pickForm = (forms, lang, n) => (forms && (forms[plural(lang, n)] || forms.other || Object.values(forms)[0])) || '';
 
-// Language packs built by scripts/build.mjs carry "_intl": locale data from
-// Unicode CLDR (scripts/intl.mjs). Names, dates, durations and units always
-// come from it, so every browser writes them the same way. Numbers and money
-// use the browser's Intl when it knows the language, else "_intl" too.
-const I = (pack) => (pack && pack._intl) || null;
 const browserKnows = (lang) => memo(`sup|${lang}`, () => Intl.NumberFormat.supportedLocalesOf([lang]).length > 0);
 export const _force = { shipped: false }; // tests: always use "_intl"
 const useShipped = (lang, pack) => !!I(pack) && (_force.shipped || !browserKnows(lang));
+// The digits of the language (CLDR), also when the browser would choose others.
+const nuOf = (pack) => (I(pack) && I(pack).nu) || undefined;
 
+// Decimals of a typed value: shown as typed, never rounded away.
+export function decimalsOf(n) {
+  const s = String(Math.abs(Number(n)));
+  const m = /e-(\d+)$/.exec(s);
+  const frac = (s.split('e')[0].split('.')[1] || '').length;
+  return Math.min(6, m ? frac + Number(m[1]) : frac);
+}
+// Minor digits shown for each currency, the same in every browser. These
+// are usually written without decimals in trade; all others show two.
+const ZERO_DECIMALS = ['JPY', 'KRW', 'VND', 'CLP', 'ISK', 'UGX', 'XOF', 'IDR', 'LAK', 'MMK', 'IRR', 'HUF', 'COP', 'PKR', 'KHR', 'TZS', 'TWD'];
+export const currencyDigits = (c) => (ZERO_DECIMALS.includes(c) ? 0 : 2);
+
+function group(int, x) {
+  const g1 = x.num.g1 || 3;
+  const g2 = x.num.g2 || g1;
+  if (int.length < g1 + (x.num.min || 1)) return int;
+  const out = [int.slice(-g1)];
+  let rest = int.slice(0, -g1);
+  while (rest.length > g2) { out.unshift(rest.slice(-g2)); rest = rest.slice(0, -g2); }
+  if (rest) out.unshift(rest);
+  return out.join('\u0001');
+}
 function shippedNumber(x, n, minFrac, maxFrac) {
-  const fixed = Math.abs(Number(n)).toFixed(maxFrac);
+  const v = Number(n);
+  const fixed = Math.abs(v).toFixed(maxFrac);
   let [int, frac = ''] = fixed.split('.');
   frac = frac.replace(/0+$/, '');
   if (frac.length < minFrac) frac = frac.padEnd(minFrac, '0');
-  int = int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u0001');
-  const s = `${Number(n) < 0 ? '-' : ''}${int.split('\u0001').join(x.num.g)}${frac ? x.num.d + frac : ''}`;
+  const s = `${v < 0 ? '-' : ''}${group(int, x).split('\u0001').join(x.num.g)}${frac ? x.num.d + frac : ''}`;
   return s.replace(/[0-9]/g, (dg) => x.digits[dg]);
 }
-const currencyDigits = (c) => memo(`cd|${c}`, () => new Intl.NumberFormat('en', { style: 'currency', currency: c }).resolvedOptions().maximumFractionDigits) ?? 2;
 
 export function formatNumber(lang, n, pack) {
-  if (useShipped(lang, pack)) return shippedNumber(I(pack), n, 0, 3);
-  return nf(lang, { maximumFractionDigits: 3 }).format(Number(n));
+  const max = Math.max(3, decimalsOf(n));
+  if (useShipped(lang, pack)) return shippedNumber(I(pack), n, 0, max);
+  return nf(lang, { maximumFractionDigits: max, numberingSystem: nuOf(pack) }).format(Number(n));
 }
 export function formatMoney(lang, amount, currency, pack) {
+  const min = currencyDigits(currency);
+  const max = Math.max(min, decimalsOf(amount));
   if (useShipped(lang, pack)) {
     const x = I(pack);
-    const d = currencyDigits(currency);
-    return x.money.p.replace('{n}', shippedNumber(x, amount, d, d)).replace('{c}', x.money.s[currency] || currency);
+    const sym = x.money.s[currency] || currency;
+    const numText = shippedNumber(x, amount, min, max);
+    let p = x.money.p;
+    // CLDR currency spacing: a symbol that touches the number with a letter gets a space.
+    const before = p.indexOf('{c}') < p.indexOf('{n}');
+    const touching = before ? p.includes('{c}{n}') : p.includes('{n}{c}');
+    const edge = before ? sym.slice(-1) : sym.slice(0, 1);
+    if (touching && /[^\p{S}\p{Z}]/u.test(edge)) p = before ? p.replace('{c}{n}', '{c} {n}') : p.replace('{n}{c}', '{n} {c}');
+    return p.replace('{n}', numText).replace('{c}', sym);
   }
-  return nf(lang, { style: 'currency', currency }).format(Number(amount));
+  return nf(lang, { style: 'currency', currency, minimumFractionDigits: min, maximumFractionDigits: max, numberingSystem: nuOf(pack) }).format(Number(amount));
 }
 const digitsOf = (pack, s) => (I(pack) ? String(s).replace(/[0-9]/g, (dg) => I(pack).digits[dg]) : String(s));
 export function formatDate(lang, pack, iso) {
@@ -81,7 +119,7 @@ export function languageName(lang, pack, code) {
 export function unitSymbol(lang, unit, pack) {
   const x = I(pack);
   if (x && x.sym && x.sym[unit]) return x.sym[unit];
-  if (x && x.unit && x.unit[unit]) return x.unit[unit].replace('{n}', '').trim();
+  if (x && x.unit && x.unit[unit]) return pickForm(x.unit[unit], lang, 5).replace('{n}', '').trim();
   const parts = nf(lang, { style: 'unit', unit, unitDisplay: 'short' }).formatToParts(1);
   const u = parts.filter((p) => p.type === 'unit').map((p) => p.value).join('').trim();
   return u || unit;
@@ -99,7 +137,7 @@ export function formatValue(lang, pack, en, type, v) {
       case 'qty': {
         const [n, unit] = v;
         const forms = enumText(pack, en, `unit.${unit}`) || {};
-        const form = forms[pr(lang).select(Number(n))] || forms.other || `{n} ${unit}`;
+        const form = pickForm(forms, lang, n) || `{n} ${unit}`;
         return form.replace('{n}', formatNumber(lang, n, pack));
       }
       case 'unit': {
@@ -108,23 +146,19 @@ export function formatValue(lang, pack, en, type, v) {
       }
       case 'money': return formatMoney(lang, v[0], v[1], pack);
       case 'percent': {
-        if (useShipped(lang, pack)) return `${shippedNumber(x, v, 0, 2)}%`;
-        return nf(lang, { style: 'percent', maximumFractionDigits: 2 }).format(Number(v) / 100);
+        if (useShipped(lang, pack)) return `${shippedNumber(x, v, 0, Math.max(2, decimalsOf(v)))}%`;
+        return nf(lang, { style: 'percent', maximumFractionDigits: Math.max(2, decimalsOf(v)), numberingSystem: nuOf(pack) }).format(Number(v) / 100);
       }
       case 'date': return formatDate(lang, pack, v);
       case 'duration': {
         const [n, u] = v;
-        if (x && x.dur && x.dur[u]) {
-          const forms = x.dur[u];
-          const form = forms[pr(lang).select(Number(n))] || forms.other || Object.values(forms)[0];
-          return form.replace('{n}', formatNumber(lang, n, pack));
-        }
-        return nf(lang, { style: 'unit', unit: u, unitDisplay: 'long', maximumFractionDigits: 1 }).format(Number(n));
+        if (x && x.dur && x.dur[u]) return pickForm(x.dur[u], lang, n).replace('{n}', formatNumber(lang, n, pack));
+        return nf(lang, { style: 'unit', unit: u, unitDisplay: 'long', maximumFractionDigits: Math.max(1, decimalsOf(n)) }).format(Number(n));
       }
       case 'weight': {
         const [n, u] = v;
-        if (x && x.unit && x.unit[u]) return x.unit[u].replace('{n}', formatNumber(lang, n, pack));
-        return nf(lang, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: 3 }).format(Number(n));
+        if (x && x.unit && x.unit[u]) return pickForm(x.unit[u], lang, n).replace('{n}', formatNumber(lang, n, pack));
+        return nf(lang, { style: 'unit', unit: u, unitDisplay: 'short', maximumFractionDigits: Math.max(3, decimalsOf(n)) }).format(Number(n));
       }
       case 'size': {
         const [l, w, h, u] = v;
@@ -146,7 +180,9 @@ export function formatValue(lang, pack, en, type, v) {
 
 // The sentence as parts: [{ s: 'text' }, { s: '20 pieces', name: 'qty', type: 'qty' }, …].
 // Missing values become "…". Missing translations fall back to English.
-export function renderParts(lang, pack, en, phrase, values = {}) {
+// opts.isolate: wrap typed text in Unicode isolates (U+2068 … U+2069), so a
+// tracking number keeps its order inside a right-to-left sentence.
+export function renderParts(lang, pack, en, phrase, values = {}, opts = {}) {
   const tpl = (pack && pack.phrases && pack.phrases[phrase.id]) || en.phrases[phrase.id] || phrase.id;
   const out = [];
   let last = 0;
@@ -156,7 +192,10 @@ export function renderParts(lang, pack, en, phrase, values = {}) {
     const v = values[m[1]];
     if (!type) out.push({ s: m[0] });
     else if (v === undefined || v === null || v === '') out.push({ s: '…', name: m[1], type, empty: true });
-    else out.push({ s: formatValue(lang, pack, en, type, v), name: m[1], type });
+    else {
+      const text = formatValue(lang, pack, en, type, v);
+      out.push({ s: opts.isolate && type === 'text' ? `\u2068${text}\u2069` : text, name: m[1], type });
+    }
     last = m.index + m[0].length;
   }
   if (last < tpl.length) out.push({ s: tpl.slice(last) });
@@ -167,24 +206,31 @@ export function renderParts(lang, pack, en, phrase, values = {}) {
   return out;
 }
 
-export function render(lang, pack, en, phrase, values = {}) {
-  return renderParts(lang, pack, en, phrase, values).map((p) => p.s).join('');
+export function render(lang, pack, en, phrase, values = {}, opts = {}) {
+  return renderParts(lang, pack, en, phrase, values, opts).map((p) => p.s).join('');
 }
 
 // Values arrive in links from other people: keep only well-formed ones.
 const num = (n, min, max) => typeof n === 'number' && Number.isFinite(n) && n >= min && n <= max;
+const pos = (n, max) => num(n, 0, max) && n > 0;
+// A real calendar day: 2027-02-31 is not one (some browsers would accept it).
+export function isDay(x) {
+  if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false;
+  const t = Date.parse(`${x}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === x;
+}
 export function validValue(type, x, enums) {
   switch (type) {
-    case 'qty': return Array.isArray(x) && x.length === 2 && num(x[0], 0, 1e9) && enums.unit.includes(x[1]);
+    case 'qty': return Array.isArray(x) && x.length === 2 && pos(x[0], 1e9) && enums.unit.includes(x[1]) && (MEASURED.includes(x[1]) || Number.isInteger(x[0]));
     case 'unit': return enums.unit.includes(x);
-    case 'money': return Array.isArray(x) && x.length === 2 && num(x[0], 0, 1e13) && /^[A-Z]{3}$/.test(x[1]);
-    case 'percent': return num(x, 0, 1000);
-    case 'date': return typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(`${x}T00:00:00Z`));
-    case 'duration': return Array.isArray(x) && x.length === 2 && num(x[0], 0, 10000) && UNITS_DURATION.includes(x[1]);
-    case 'weight': return Array.isArray(x) && x.length === 2 && num(x[0], 0, 1e7) && UNITS_WEIGHT.includes(x[1]);
-    case 'size': return Array.isArray(x) && x.length === 4 && num(x[0], 0, 1e6) && num(x[1], 0, 1e6) && (x[2] === null || num(x[2], 0, 1e6)) && UNITS_SIZE.includes(x[3]);
-    case 'country': return typeof x === 'string' && /^[A-Z]{2}$/.test(x);
-    case 'currency': return typeof x === 'string' && /^[A-Z]{3}$/.test(x);
+    case 'money': return Array.isArray(x) && x.length === 2 && num(x[0], 0, 1e13) && decimalsOf(x[0]) <= 4 && CURRENCIES.includes(x[1]);
+    case 'percent': return pos(x, 100);
+    case 'date': return isDay(x);
+    case 'duration': return Array.isArray(x) && x.length === 2 && pos(x[0], 10000) && UNITS_DURATION.includes(x[1]);
+    case 'weight': return Array.isArray(x) && x.length === 2 && pos(x[0], 1e7) && UNITS_WEIGHT.includes(x[1]);
+    case 'size': return Array.isArray(x) && x.length === 4 && pos(x[0], 1e6) && pos(x[1], 1e6) && (x[2] === null || pos(x[2], 1e6)) && UNITS_SIZE.includes(x[3]);
+    case 'country': return COUNTRIES.includes(x);
+    case 'currency': return CURRENCIES.includes(x);
     case 'text': return typeof x === 'string' && x.trim().length > 0 && x.length <= 200;
     default: return Array.isArray(enums[type]) && enums[type].includes(x);
   }
@@ -207,8 +253,8 @@ function asciiDigits(s) {
     const cp = ch.codePointAt(0);
     const z = ZEROS.find((z0) => cp >= z0 && cp <= z0 + 9);
     if (z !== undefined) t += String(cp - z);
-    else if (ch === '\u066b') t += '.';
-    else if (ch === '\u066c' || ch === '\u060c') t += ',';
+    else if (ch === '\u066b' || ch === '\uff0e') t += '.';
+    else if (ch === '\u066c' || ch === '\u060c' || ch === '\uff0c') t += ',';
     else t += ch;
   }
   return t;
@@ -263,7 +309,7 @@ export function encodeMessage(msg) {
   return b64urlEncode(JSON.stringify({ v: VERSION, f: msg.from, t: msg.to, m: msg.items.map((it) => (it.v && Object.keys(it.v).length ? [it.n, it.v] : [it.n])) }));
 }
 export function decodeMessage(s) {
-  if (typeof s !== 'string' || s.length > 8000) throw new Error('bad message');
+  if (typeof s !== 'string' || s.length > 16000) throw new Error('bad message');
   const o = JSON.parse(b64urlDecode(s));
   if (!o || o.v !== VERSION || !Array.isArray(o.m)) throw new Error('bad message');
   const code = (c) => (typeof c === 'string' && /^[a-zA-Z]{2,3}(-[a-zA-Z]{2,4})?$/.test(c) ? c : '');

@@ -308,7 +308,7 @@
     "noHistory": "Àwọn àtẹ̀jíṣẹ́ tí ẹ fi ránṣẹ́ tàbí tí ẹ ṣí yóò hàn níbí, lórí ẹ̀rọ yìí nìkan.",
     "listen": "Gbọ́ ọ",
     "install": "Fi sórí ẹ̀rọ bí áàpù",
-    "offline": "Ó ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì lẹ́yìn ìbẹ̀wò àkọ́kọ́.",
+    "offline": "Lẹ́yìn ìbẹ̀wò àkọ́kọ́, ó tún ń ṣiṣẹ́ láìsí íńtánẹ́ẹ̀tì ní àwọn èdè tí ẹ ti lò.",
     "fill": "Ẹ jọ̀ọ́, ẹ kún gbogbo àlàfo.",
     "done": "Ó ti parí",
     "cancel": "Fagilé",
@@ -336,7 +336,7 @@
     "photoTip": "Ìmọ̀ràn: ẹ fi fọ́tò àwọn àwọ̀, àwòṣe, rìsíìtì àti àpótí ránṣẹ́ nínú áàpù ìbánisọ̀rọ̀ yín.",
     "about": "Nípa áàpù yìí",
     "download": "Ṣe ìgbàsílẹ̀ ìwé gbólóhùn",
-    "privacy": "A kò tọ́jú àwọn àtẹ̀jíṣẹ́ sórí sáfà kankan. Inú ìjápọ̀ tí ẹ fi ránṣẹ́ ni wọ́n wà.",
+    "privacy": "NoBorder Talk kò tọ́jú ẹ̀dà kankan nínú àwọn àtẹ̀jíṣẹ́ yín. Inú ìjápọ̀ tí ẹ fi ránṣẹ́ ni wọ́n wà, wọ́n sì ń gba inú áàpù ìbánisọ̀rọ̀ tí ẹ yàn kọjá.",
     "langMissing": "A kò tíì túmọ̀ gbólóhùn yìí sí èdè yìí. Ọ̀rọ̀ Gẹ̀ẹ́sì ni a fi hàn.",
     "print": "Tẹ̀ àtòjọ gbólóhùn jáde",
     "swap": "Pààrọ̀ àwọn èdè",
@@ -348,6 +348,8 @@
     "email": "Ímeèlì",
     "sms": "SMS",
     "skip": "Fò lọ sí àwọn gbólóhùn",
-    "noscript": "NoBorder Talk nílò JavaScript. Ẹ jọ̀ọ́, ẹ mú un ṣiṣẹ́, tàbí kí ẹ lo àtòjọ gbólóhùn tí a lè tẹ̀ jáde."
+    "noscript": "NoBorder Talk nílò JavaScript. Ẹ jọ̀ọ́, ẹ mú un ṣiṣẹ́ nínú ètò aṣàwákiri yín.",
+    "langOffline": "A kò tíì fi èdè yìí pamọ́ sórí ẹ̀rọ yìí. Ẹ so ẹ̀rọ yín mọ́ íńtánẹ́ẹ̀tì lẹ́ẹ̀kan kí ẹ lè lò ó.",
+    "tooLong": "Àtẹ̀jíṣẹ́ yìí ti kún. Ẹ fi í ránṣẹ́, lẹ́yìn náà kí ẹ bẹ̀rẹ̀ àtẹ̀jíṣẹ́ tuntun."
   }
 }

@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": " "
+  "g": " ",
+  "g1": 3,
+  "g2": 3,
+  "min": 2
  },
  "money": {
   "p": "{n} {c}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "{n} დღე",
-   "other": "{n} დღე"
+   "other": "{n} დღე",
+   "one": "{n} დღე"
   },
   "week": {
-   "one": "{n} კვირა",
-   "other": "{n} კვირა"
+   "other": "{n} კვირა",
+   "one": "{n} კვირა"
   },
   "month": {
-   "one": "{n} თვე",
-   "other": "{n} თვე"
+   "other": "{n} თვე",
+   "one": "{n} თვე"
   }
  },
  "unit": {
-  "kilogram": "{n} კგ",
-  "gram": "{n} გ",
-  "pound": "{n} ფნტ"
+  "kilogram": {
+   "other": "{n} კგ",
+   "one": "{n} კგ"
+  },
+  "gram": {
+   "other": "{n} გ",
+   "one": "{n} გ"
+  },
+  "pound": {
+   "other": "{n} ფნტ",
+   "one": "{n} ფნტ"
+  }
  },
  "sym": {
   "centimeter": "სმ",

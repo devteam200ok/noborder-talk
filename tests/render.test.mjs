@@ -97,7 +97,7 @@ test('messages round-trip through the link and bad values are dropped', () => {
   assert.equal(isComplete(byId['price.unit_is'], { money: [12, 'USD'], unit: 'piece' }, data.enums), true);
   assert.equal(validValue('text', 'x'.repeat(201), data.enums), false);
   assert.equal(validValue('color', 'gold', data.enums), false);
-  assert.equal(validValue('date', '2027-02-30', data.enums), true === !Number.isNaN(Date.parse('2027-02-30T00:00:00Z')));
+  assert.equal(validValue('date', '2027-02-30', data.enums), false);
 });
 
 test('shipped CLDR data writes values where browsers have none (Chrome and Khmer)', () => {
@@ -121,4 +121,50 @@ test('a value that ends with a period does not double the sentence period', () =
     const v = Object.fromEntries(Object.entries(p.vars).map(([n, t]) => [n, t === 'date' ? '2027-01-20' : t === 'qty' ? [5, 'piece'] : undefined]));
     assert.ok(!render('ru', ru, en, p, v).includes('г..'), p.id);
   }
+});
+
+test('money keeps the typed decimals and fixed currency digits in every browser', () => {
+  assert.equal(formatValue('de', {}, en, 'money', [0.125, 'EUR']).replace(/\s/g, ' '), '0,125 €');
+  assert.equal(formatValue('en', {}, en, 'money', [12, 'USD']), 'US$12.00');
+  assert.equal(formatValue('en', {}, en, 'money', [0.145, 'USD']), 'US$0.145');
+  assert.equal(formatValue('en', {}, en, 'money', [2500, 'IDR']).replace(/\s/g, ' '), 'IDR 2,500');
+  _force.shipped = true;
+  try {
+    const km = { ...lang('km'), _intl: intl('km') };
+    assert.equal(formatValue('km', km, en, 'money', [0.145, 'USD']), '0.145$');
+    assert.equal(formatValue('km', km, en, 'money', [12, 'JPY']), '12 JP¥');
+    const ne = { ...lang('ne'), _intl: intl('ne') };
+    assert.equal(formatValue('ne', ne, en, 'qty', [1500000, 'piece']).includes('१५,००,०००'), true);
+  } finally { _force.shipped = false; }
+});
+
+test('links with impossible values are cleaned', () => {
+  assert.equal(validValue('date', '2027-02-31', data.enums), false);
+  assert.equal(validValue('date', '2028-02-29', data.enums), true);
+  assert.equal(validValue('qty', [1.5, 'piece'], data.enums), false);
+  assert.equal(validValue('qty', [0, 'piece'], data.enums), false);
+  assert.equal(validValue('qty', [1.5, 'kilogram'], data.enums), true);
+  assert.equal(validValue('country', 'EU', data.enums), false);
+  assert.equal(validValue('currency', 'ABC', data.enums), false);
+  assert.equal(validValue('percent', 150, data.enums), false);
+});
+
+test('full-width digits and separators are read', () => {
+  assert.equal(parseNum('１．５', 'ja'), 1.5);
+  assert.equal(parseNum('１，５００', 'ja', true), 1500);
+});
+
+test('weights and durations follow plural rules', () => {
+  const pl = { ...lang('pl'), _intl: intl('pl') };
+  assert.equal(formatValue('pl', pl, en, 'weight', [1, 'pound']), '1 funt');
+  assert.equal(formatValue('pl', pl, en, 'weight', [2, 'pound']), '2 funty');
+  assert.equal(formatValue('pl', pl, en, 'weight', [5, 'pound']), '5 funtów');
+  const fil = { ...lang('fil'), _intl: intl('fil') };
+  assert.equal(formatValue('fil', fil, en, 'duration', [4, 'day']), '4 na araw');
+  assert.equal(formatValue('fil', fil, en, 'duration', [1, 'day']), '1 araw');
+});
+
+test('typed text can be isolated for right-to-left readers', () => {
+  const s = render('en', en, en, byId['ship.tracking'], { text: 'AB 123' }, { isolate: true });
+  assert.ok(s.includes('⁨AB 123⁩'));
 });

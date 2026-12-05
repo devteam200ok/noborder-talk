@@ -319,7 +319,7 @@
     "noHistory": "Lähettämäsi tai avaamasi viestit näkyvät tässä, vain tällä laitteella.",
     "listen": "Kuuntele",
     "install": "Asenna sovellukseksi",
-    "offline": "Toimii ilman verkkoyhteyttä ensimmäisen käynnin jälkeen.",
+    "offline": "Ensimmäisen käynnin jälkeen se toimii myös ilman verkkoyhteyttä niillä kielillä, joita olet käyttänyt.",
     "fill": "Täytä kaikki kentät.",
     "done": "Valmis",
     "cancel": "Peruuta",
@@ -347,7 +347,7 @@
     "photoTip": "Vinkki: lähetä kuvat väreistä, malleista, kuiteista ja laatikoista chat-sovelluksessasi.",
     "about": "Tietoa",
     "download": "Lataa fraasisanakirja",
-    "privacy": "Viestejä ei tallenneta millekään palvelimelle. Ne kulkevat lähettämäsi linkin sisällä.",
+    "privacy": "NoBorder Talk ei säilytä kopioita viesteistäsi. Ne kulkevat lähettämäsi linkin sisällä valitsemasi chat-sovelluksen kautta.",
     "langMissing": "Tätä lausetta ei ole vielä käännetty tälle kielelle. Näytetään englanninkielinen teksti.",
     "print": "Tulosta lauseluettelo",
     "swap": "Vaihda kielet päittäin",
@@ -359,6 +359,8 @@
     "email": "Sähköposti",
     "sms": "Tekstiviesti",
     "skip": "Siirry lauseisiin",
-    "noscript": "NoBorder Talk vaatii, että JavaScript on käytössä. Ota se käyttöön tai käytä tulostettavaa lauseluetteloa."
+    "noscript": "NoBorder Talk vaatii, että JavaScript on käytössä. Ota se käyttöön selaimesi asetuksista.",
+    "langOffline": "Tätä kieltä ei ole vielä tallennettu tälle laitteelle. Yhdistä kerran internetiin, niin voit käyttää sitä.",
+    "tooLong": "Tämä viesti on täynnä. Lähetä se ja aloita sitten uusi."
   }
 }

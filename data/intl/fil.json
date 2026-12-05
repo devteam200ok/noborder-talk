@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ".",
-  "g": ","
+  "g": ",",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{c}{n}",
@@ -89,19 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "{n} araw"
+   "one": "{n} araw",
+   "other": "{n} na araw"
   },
   "week": {
-   "one": "{n} linggo"
+   "one": "{n} linggo",
+   "other": "{n} na linggo"
   },
   "month": {
-   "one": "{n} buwan"
+   "one": "{n} buwan",
+   "other": "{n} buwan"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "one": "{n} kg",
+   "other": "{n} kg"
+  },
+  "gram": {
+   "one": "{n} g",
+   "other": "{n} g"
+  },
+  "pound": {
+   "one": "{n} lb",
+   "other": "{n} lbs"
+  }
  },
  "sym": {
   "centimeter": "cm",

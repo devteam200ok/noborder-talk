@@ -319,7 +319,7 @@
     "noHistory": "Jumbe unazotuma au kufungua zinaonekana hapa, kwenye kifaa hiki pekee.",
     "listen": "Sikiliza",
     "install": "Sakinisha kama programu",
-    "offline": "Inafanya kazi bila mtandao baada ya ziara ya kwanza.",
+    "offline": "Baada ya ziara ya kwanza, inafanya kazi pia bila mtandao kwa lugha ulizotumia.",
     "fill": "Tafadhali jaza kila sehemu.",
     "done": "Tayari",
     "cancel": "Ghairi",
@@ -347,7 +347,7 @@
     "photoTip": "Kidokezo: tuma picha za rangi, miundo, risiti na maboksi kwenye programu yako ya kuchati.",
     "about": "Kuhusu",
     "download": "Pakua kitabu cha misemo",
-    "privacy": "Jumbe hazihifadhiwi kwenye seva yoyote. Zinasafiri ndani ya kiungo unachotuma.",
+    "privacy": "NoBorder Talk haihifadhi nakala yoyote ya jumbe zako. Zinasafiri ndani ya kiungo unachotuma, kupitia programu ya kuchati unayochagua.",
     "langMissing": "Sentensi hii bado haijatafsiriwa kwa lugha hii. Maandishi ya Kiingereza yanaonyeshwa.",
     "print": "Chapisha orodha ya sentensi",
     "swap": "Badilisha nafasi za lugha",
@@ -359,6 +359,8 @@
     "email": "Barua pepe",
     "sms": "SMS",
     "skip": "Ruka hadi kwenye sentensi",
-    "noscript": "NoBorder Talk inahitaji JavaScript. Tafadhali iwashe, au tumia orodha ya sentensi inayoweza kuchapishwa."
+    "noscript": "NoBorder Talk inahitaji JavaScript. Tafadhali iwashe kwenye mipangilio ya kivinjari chako.",
+    "langOffline": "Lugha hii bado haijahifadhiwa kwenye kifaa hiki. Unganisha kwenye mtandao mara moja ili uitumie.",
+    "tooLong": "Ujumbe huu umejaa. Utume, kisha uanze ujumbe mpya."
   }
 }

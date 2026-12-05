@@ -308,7 +308,7 @@
     "noHistory": "您傳送或開啟過的訊息會顯示在這裡，僅限此裝置。",
     "listen": "朗讀",
     "install": "安裝成App",
-    "offline": "第一次造訪後即可離線使用。",
+    "offline": "第一次造訪後，您用過的語言也可以離線使用。",
     "fill": "請填寫所有欄位。",
     "done": "完成",
     "cancel": "取消",
@@ -336,7 +336,7 @@
     "photoTip": "小提醒：顏色、設計、收據和箱子的照片，請用聊天App傳送。",
     "about": "關於",
     "download": "下載常用語手冊",
-    "privacy": "訊息不會儲存在任何伺服器上，而是包含在您傳送的連結中。",
+    "privacy": "NoBorder Talk 不會保留您的訊息副本。訊息包含在您傳送的連結中，透過您選擇的聊天App傳遞。",
     "langMissing": "這句話尚未翻譯成此語言，目前顯示英文原文。",
     "print": "列印句子清單",
     "swap": "互換語言",
@@ -348,6 +348,8 @@
     "email": "電子郵件",
     "sms": "簡訊",
     "skip": "跳到句子清單",
-    "noscript": "NoBorder Talk 需要 JavaScript。請開啟 JavaScript，或使用可列印的句子清單。"
+    "noscript": "NoBorder Talk 需要 JavaScript。請在瀏覽器設定中開啟 JavaScript。",
+    "langOffline": "此語言尚未儲存在這個裝置上。請連上網路一次後即可使用。",
+    "tooLong": "這則訊息已滿。請先傳送，再開始一則新訊息。"
   }
 }

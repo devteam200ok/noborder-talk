@@ -308,7 +308,7 @@
     "noHistory": "Pesan yang Anda kirim atau buka akan muncul di sini, hanya di perangkat ini.",
     "listen": "Dengarkan",
     "install": "Pasang sebagai aplikasi",
-    "offline": "Bisa dipakai offline setelah kunjungan pertama.",
+    "offline": "Setelah kunjungan pertama, aplikasi ini juga bisa dipakai offline untuk bahasa yang pernah Anda gunakan.",
     "fill": "Mohon isi semua kolom.",
     "done": "Selesai",
     "cancel": "Batal",
@@ -336,7 +336,7 @@
     "photoTip": "Tips: kirim foto warna, desain, bukti pembayaran, dan kotak lewat aplikasi chat Anda.",
     "about": "Tentang",
     "download": "Unduh buku frasa",
-    "privacy": "Pesan tidak disimpan di server mana pun. Pesan dibawa di dalam tautan yang Anda kirim.",
+    "privacy": "NoBorder Talk tidak menyimpan salinan pesan Anda. Pesan dibawa di dalam tautan yang Anda kirim, melalui aplikasi chat pilihan Anda.",
     "langMissing": "Kalimat ini belum diterjemahkan ke bahasa ini. Teks bahasa Inggris ditampilkan.",
     "print": "Cetak daftar kalimat",
     "swap": "Tukar bahasa",
@@ -348,6 +348,8 @@
     "email": "Email",
     "sms": "SMS",
     "skip": "Langsung ke kalimat",
-    "noscript": "NoBorder Talk memerlukan JavaScript. Mohon aktifkan, atau gunakan daftar kalimat yang bisa dicetak."
+    "noscript": "NoBorder Talk memerlukan JavaScript. Mohon aktifkan di pengaturan browser Anda.",
+    "langOffline": "Bahasa ini belum tersimpan di perangkat ini. Sambungkan ke internet sekali untuk menggunakannya.",
+    "tooLong": "Pesan ini sudah penuh. Kirim dulu, lalu mulai pesan baru."
   }
 }

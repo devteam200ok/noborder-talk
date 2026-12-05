@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ".",
-  "g": ","
+  "g": ",",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{c} {n}",
@@ -89,22 +93,31 @@
  },
  "dur": {
   "day": {
-   "one": "siku {n}",
-   "other": "siku {n}"
+   "other": "siku {n}",
+   "one": "siku {n}"
   },
   "week": {
-   "one": "wiki {n}",
-   "other": "wiki {n}"
+   "other": "wiki {n}",
+   "one": "wiki {n}"
   },
   "month": {
-   "one": "mwezi {n}",
-   "other": "miezi {n}"
+   "other": "miezi {n}",
+   "one": "mwezi {n}"
   }
  },
  "unit": {
-  "kilogram": "kg {n}",
-  "gram": "gramu {n}",
-  "pound": "ratili {n}"
+  "kilogram": {
+   "other": "kg {n}",
+   "one": "kg {n}"
+  },
+  "gram": {
+   "other": "gramu {n}",
+   "one": "gramu {n}"
+  },
+  "pound": {
+   "other": "ratili {n}",
+   "one": "ratili {n}"
+  }
  },
  "sym": {
   "centimeter": "sentimita",

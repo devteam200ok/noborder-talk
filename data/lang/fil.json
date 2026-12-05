@@ -319,7 +319,7 @@
     "noHistory": "Lalabas dito ang mga mensaheng ipinadala o binuksan mo, sa device na ito lamang.",
     "listen": "Pakinggan",
     "install": "I-install bilang app",
-    "offline": "Gumagana kahit offline pagkatapos ng unang pagbisita.",
+    "offline": "Pagkatapos ng unang pagbisita, gumagana rin ito kahit offline sa mga wikang nagamit mo na.",
     "fill": "Pakipunan ang lahat ng field.",
     "done": "Tapos na",
     "cancel": "Kanselahin",
@@ -347,7 +347,7 @@
     "photoTip": "Tip: magpadala ng mga litrato ng kulay, disenyo, resibo at kahon sa iyong chat app.",
     "about": "Tungkol dito",
     "download": "I-download ang phrasebook",
-    "privacy": "Hindi iniimbak ang mga mensahe sa anumang server. Nasa loob ng link na ipinapadala mo ang mga ito.",
+    "privacy": "Hindi nagtatago ang NoBorder Talk ng kopya ng iyong mga mensahe. Naglalakbay ang mga ito sa loob ng link na ipinapadala mo, sa pamamagitan ng chat app na pinili mo.",
     "langMissing": "Hindi pa naisasalin sa wikang ito ang pangungusap na ito. Ipinapakita ang Ingles na teksto.",
     "print": "I-print ang listahan ng mga pangungusap",
     "swap": "Pagpalitin ang mga wika",
@@ -359,6 +359,8 @@
     "email": "Email",
     "sms": "Text",
     "skip": "Lumaktaw sa mga pangungusap",
-    "noscript": "Kailangan ng NoBorder Talk ang JavaScript. Pakipagana ito, o gamitin ang listahan ng mga pangungusap na puwedeng i-print."
+    "noscript": "Kailangan ng NoBorder Talk ang JavaScript. Pakipagana ito sa settings ng iyong browser.",
+    "langOffline": "Hindi pa naka-save sa device na ito ang wikang ito. Kumonekta sa internet nang isang beses para magamit ito.",
+    "tooLong": "Puno na ang mensaheng ito. Ipadala ito, saka magsimula ng bago."
   }
 }

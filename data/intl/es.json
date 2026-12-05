@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": "."
+  "g": ".",
+  "g1": 3,
+  "g2": 3,
+  "min": 2
  },
  "money": {
   "p": "{n} {c}",
@@ -89,25 +93,37 @@
  },
  "dur": {
   "day": {
-   "one": "{n} día",
    "other": "{n} días",
+   "one": "{n} día",
    "many": "{n} días"
   },
   "week": {
-   "one": "{n} semana",
    "other": "{n} semanas",
+   "one": "{n} semana",
    "many": "{n} semanas"
   },
   "month": {
-   "one": "{n} mes",
    "other": "{n} meses",
+   "one": "{n} mes",
    "many": "{n} meses"
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "other": "{n} kg",
+   "one": "{n} kg",
+   "many": "{n} kg"
+  },
+  "gram": {
+   "other": "{n} g",
+   "one": "{n} g",
+   "many": "{n} g"
+  },
+  "pound": {
+   "other": "{n} lb",
+   "one": "{n} lb",
+   "many": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "cm",

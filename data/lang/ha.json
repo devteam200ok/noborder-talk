@@ -319,7 +319,7 @@
     "noHistory": "Saƙonnin da kuka aika ko kuka buɗe za su bayyana a nan, a wannan na'urar kawai.",
     "listen": "Saurara",
     "install": "Saka a matsayin manhaja",
-    "offline": "Yana aiki ba tare da intanet ba bayan ziyarar farko.",
+    "offline": "Bayan ziyarar farko, yana kuma aiki ba tare da intanet ba a harsunan da kuka yi amfani da su.",
     "fill": "Don Allah ku cike kowane gurbi.",
     "done": "An gama",
     "cancel": "Soke",
@@ -347,7 +347,7 @@
     "photoTip": "Shawara: ku aika hotunan launuka, zane-zane, rasit da kwalaye ta manhajar hirarku.",
     "about": "Game da manhajar",
     "download": "Sauke littafin jumloli",
-    "privacy": "Ba a ajiye saƙonni a kowace sabar ba. Suna tafiya ne a cikin mahaɗin da kuka aika.",
+    "privacy": "NoBorder Talk ba ya ajiye kwafin saƙonninku. Suna tafiya ne a cikin mahaɗin da kuka aika, ta manhajar hira da kuka zaɓa.",
     "langMissing": "Ba a fassara wannan jumla zuwa wannan harshe ba tukuna. Ana nuna rubutun Turanci.",
     "print": "Buga jerin jumloli",
     "swap": "Musanya harsuna",
@@ -359,6 +359,8 @@
     "email": "Imel",
     "sms": "SMS",
     "skip": "Tsallaka zuwa jumloli",
-    "noscript": "NoBorder Talk yana buƙatar JavaScript. Don Allah ku kunna shi, ko ku yi amfani da jerin jumloli da za a iya bugawa."
+    "noscript": "NoBorder Talk yana buƙatar JavaScript. Don Allah ku kunna shi a saitunan burauzarku.",
+    "langOffline": "Ba a ajiye wannan harshe a wannan na'urar ba tukuna. Ku haɗa na'urarku da intanet sau ɗaya don amfani da shi.",
+    "tooLong": "Wannan saƙo ya cika. Ku aika shi, sannan ku fara sabon saƙo."
   }
 }

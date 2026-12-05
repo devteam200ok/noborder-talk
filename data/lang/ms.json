@@ -308,7 +308,7 @@
     "noHistory": "Mesej yang anda hantar atau buka dipaparkan di sini, pada peranti ini sahaja.",
     "listen": "Dengar",
     "install": "Pasang sebagai aplikasi",
-    "offline": "Boleh digunakan di luar talian selepas lawatan pertama.",
+    "offline": "Selepas lawatan pertama, aplikasi ini juga boleh digunakan di luar talian untuk bahasa yang pernah anda gunakan.",
     "fill": "Sila isi semua ruangan.",
     "done": "Selesai",
     "cancel": "Batal",
@@ -336,7 +336,7 @@
     "photoTip": "Petua: hantar gambar warna, reka bentuk, resit dan kotak melalui aplikasi sembang anda.",
     "about": "Perihal",
     "download": "Muat turun buku frasa",
-    "privacy": "Mesej tidak disimpan di mana-mana pelayan. Mesej dibawa di dalam pautan yang anda hantar.",
+    "privacy": "NoBorder Talk tidak menyimpan sebarang salinan mesej anda. Mesej dibawa di dalam pautan yang anda hantar, melalui aplikasi sembang pilihan anda.",
     "langMissing": "Ayat ini belum diterjemahkan ke dalam bahasa ini. Teks bahasa Inggeris dipaparkan.",
     "print": "Cetak senarai ayat",
     "swap": "Tukar bahasa",
@@ -348,6 +348,8 @@
     "email": "E-mel",
     "sms": "SMS",
     "skip": "Langkau ke ayat",
-    "noscript": "NoBorder Talk memerlukan JavaScript. Sila hidupkannya, atau gunakan senarai ayat yang boleh dicetak."
+    "noscript": "NoBorder Talk memerlukan JavaScript. Sila hidupkannya dalam tetapan pelayar anda.",
+    "langOffline": "Bahasa ini belum disimpan pada peranti ini. Sambung ke internet sekali untuk menggunakannya.",
+    "tooLong": "Mesej ini sudah penuh. Hantar mesej ini, kemudian mulakan mesej baharu."
   }
 }

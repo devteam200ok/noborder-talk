@@ -319,7 +319,7 @@
     "noHistory": "Gönderdiğiniz veya açtığınız mesajlar burada görünür, yalnızca bu cihazda.",
     "listen": "Dinle",
     "install": "Uygulama olarak yükle",
-    "offline": "İlk ziyaretten sonra çevrimdışı çalışır.",
+    "offline": "İlk ziyaretten sonra, kullandığınız dillerde çevrimdışı da çalışır.",
     "fill": "Lütfen tüm alanları doldurun.",
     "done": "Tamam",
     "cancel": "İptal",
@@ -347,7 +347,7 @@
     "photoTip": "İpucu: Renklerin, tasarımların, makbuzların ve kutuların fotoğraflarını sohbet uygulamanızdan gönderin.",
     "about": "Hakkında",
     "download": "Cümle kitabını indir",
-    "privacy": "Mesajlar hiçbir sunucuda saklanmaz. Gönderdiğiniz bağlantının içinde taşınırlar.",
+    "privacy": "NoBorder Talk mesajlarınızın hiçbir kopyasını saklamaz. Mesajlar, gönderdiğiniz bağlantının içinde, seçtiğiniz sohbet uygulaması üzerinden taşınır.",
     "langMissing": "Bu cümle henüz bu dile çevrilmedi. İngilizce metin gösteriliyor.",
     "print": "Cümle listesini yazdır",
     "swap": "Dillerin yerini değiştir",
@@ -359,6 +359,8 @@
     "email": "E-posta",
     "sms": "SMS",
     "skip": "Cümlelere geç",
-    "noscript": "NoBorder Talk için JavaScript gerekir. Lütfen etkinleştirin veya yazdırılabilir cümle listesini kullanın."
+    "noscript": "NoBorder Talk için JavaScript gerekir. Lütfen tarayıcı ayarlarınızdan etkinleştirin.",
+    "langOffline": "Bu dil henüz bu cihaza kaydedilmedi. Kullanmak için bir kez internete bağlanın.",
+    "tooLong": "Bu mesaj doldu. Gönderin, ardından yeni bir mesaja başlayın."
   }
 }

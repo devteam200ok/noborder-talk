@@ -319,7 +319,7 @@
     "noHistory": "Berichten die u verstuurt of opent, verschijnen hier, alleen op dit apparaat.",
     "listen": "Beluisteren",
     "install": "Installeren als app",
-    "offline": "Werkt offline na het eerste bezoek.",
+    "offline": "Na het eerste bezoek werkt het ook offline in de talen die u hebt gebruikt.",
     "fill": "Vul alstublieft alle velden in.",
     "done": "Klaar",
     "cancel": "Annuleren",
@@ -347,7 +347,7 @@
     "photoTip": "Tip: stuur foto's van kleuren, ontwerpen, betaalbewijzen en dozen via uw chatapp.",
     "about": "Over de app",
     "download": "Taalgids downloaden",
-    "privacy": "Berichten worden op geen enkele server opgeslagen. Ze reizen mee in de link die u verstuurt.",
+    "privacy": "NoBorder Talk bewaart geen kopie van uw berichten. Ze reizen mee in de link die u verstuurt, via de chatapp die u kiest.",
     "langMissing": "Deze zin is nog niet in deze taal vertaald. De Engelse tekst wordt getoond.",
     "print": "Zinnenlijst afdrukken",
     "swap": "Talen omwisselen",
@@ -359,6 +359,8 @@
     "email": "E-mail",
     "sms": "Sms",
     "skip": "Direct naar de zinnen",
-    "noscript": "NoBorder Talk heeft JavaScript nodig. Zet het alstublieft aan of gebruik de afdrukbare zinnenlijst."
+    "noscript": "NoBorder Talk heeft JavaScript nodig. Zet het alstublieft aan in de instellingen van uw browser.",
+    "langOffline": "Deze taal is nog niet op dit apparaat opgeslagen. Maak één keer verbinding met internet om deze te gebruiken.",
+    "tooLong": "Dit bericht is vol. Verstuur het en begin daarna een nieuw bericht."
   }
 }

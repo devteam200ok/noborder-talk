@@ -204,7 +204,7 @@ ${langs.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${ORIGIN}${
       <div id="fillFields"></div>
     </div>
     <div class="dlg-foot">
-      <button class="btn" value="cancel" formnovalidate data-ui="cancel">${t('cancel')}</button>
+      <button type="button" class="btn" id="fillCancel" data-ui="cancel">${t('cancel')}</button>
       <button class="btn btn-primary" value="ok" id="fillOk">${t('add')}</button>
     </div>
   </form>
@@ -334,15 +334,25 @@ Files
                                    payment and shipping methods, documents
   noborder-talk-app.csv           topic names and app texts
   phrases.json                    sentence structure (variables, replies)
-  lang/<code>.json                one language pack per language, as used by
-                                   the app
+  lang/<code>.json                one language pack per language (texts)
+  intl/<code>.json                locale data per language from Unicode CLDR:
+                                   country, currency and month names, date
+                                   order, digits, number and money patterns,
+                                   units and durations (see intl/LICENSE)
+  render.js                       the app's code that writes a sentence with
+                                   its values (no dependencies)
 
 Placeholders
   {qty} {unit} {money} {percent} {date} {duration} {weight} {size}
   {country} {currency} {color} {material} {incoterm} {pay} {ship} {doc} {text}
-  are filled with values formatted for the reader's language (numbers, money,
-  dates and units with the Intl API of the browser). Unit words have one form
-  per plural category (Unicode CLDR): name, zero, one, two, few, many, other.
+  are filled with values written for the reader's language. Unit words have
+  one form per plural category (Unicode CLDR): name, zero, one, two, few,
+  many, other. To write values like the app does, put intl/<code>.json into
+  the language pack as "_intl" and use render.js:
+    render('ko', { ...ko, _intl: intlKo }, en, phrase, { money: [12, 'USD'], unit: 'piece' })
+  Without "_intl", render.js uses the Intl API of the browser, which does not
+  have data for every language (Chrome has none for Khmer, Lao, Burmese and
+  some others).
 
 Quality
   The translations were drafted with AI help and checked for structure
@@ -352,7 +362,8 @@ Quality
 
 Licence
   MIT. Use it in your own apps and websites, free of charge, with the
-  copyright notice in LICENSE.
+  copyright notice in LICENSE. The files in intl/ are generated from Unicode
+  CLDR data and are covered by the Unicode License v3 in intl/LICENSE.
 
 App: ${ORIGIN}   Website: ${SITE}/talk/
 `;
@@ -369,6 +380,9 @@ const zipEntries = [
   ['noborder-talk-phrasebook/noborder-talk-app.csv', appCSV],
   ['noborder-talk-phrasebook/phrases.json', `${JSON.stringify(data, null, 2)}\n`],
   ...codes.map((c) => [`noborder-talk-phrasebook/lang/${c}.json`, `${JSON.stringify(packs[c], null, 2)}\n`]),
+  ...codes.filter((c) => intlOf(c)).map((c) => [`noborder-talk-phrasebook/intl/${c}.json`, `${JSON.stringify(intlOf(c), null, 1)}\n`]),
+  ['noborder-talk-phrasebook/intl/LICENSE', read('data/intl/LICENSE')],
+  ['noborder-talk-phrasebook/render.js', read('src/render.js')],
 ];
 writeFileSync(join(out, 'downloads', 'noborder-talk-phrasebook.zip'), zip(zipEntries));
 

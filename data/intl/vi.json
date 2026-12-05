@@ -1,8 +1,12 @@
 {
  "digits": "0123456789",
+ "nu": "latn",
  "num": {
   "d": ",",
-  "g": "."
+  "g": ".",
+  "g1": 3,
+  "g2": 3,
+  "min": 1
  },
  "money": {
   "p": "{n} {c}",
@@ -99,9 +103,15 @@
   }
  },
  "unit": {
-  "kilogram": "{n} kg",
-  "gram": "{n} g",
-  "pound": "{n} lb"
+  "kilogram": {
+   "other": "{n} kg"
+  },
+  "gram": {
+   "other": "{n} g"
+  },
+  "pound": {
+   "other": "{n} lb"
+  }
  },
  "sym": {
   "centimeter": "cm",

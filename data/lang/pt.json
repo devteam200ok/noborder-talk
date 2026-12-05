@@ -330,7 +330,7 @@
     "noHistory": "As mensagens que você envia ou abre aparecem aqui, somente neste dispositivo.",
     "listen": "Ouvir",
     "install": "Instalar como aplicativo",
-    "offline": "Funciona sem internet depois do primeiro acesso.",
+    "offline": "Depois do primeiro acesso, também funciona sem internet nos idiomas que você já usou.",
     "fill": "Por favor, preencha todos os campos.",
     "done": "Concluído",
     "cancel": "Cancelar",
@@ -358,7 +358,7 @@
     "photoTip": "Dica: envie pelo seu aplicativo de chat fotos de cores, designs, comprovantes e caixas.",
     "about": "Sobre",
     "download": "Baixar o guia de conversação",
-    "privacy": "As mensagens não ficam armazenadas em nenhum servidor. Elas viajam dentro do link que você envia.",
+    "privacy": "O NoBorder Talk não guarda nenhuma cópia das suas mensagens. Elas viajam dentro do link que você envia, pelo aplicativo de chat que você escolher.",
     "langMissing": "Esta frase ainda não foi traduzida para este idioma. O texto em inglês é exibido.",
     "print": "Imprimir a lista de frases",
     "swap": "Inverter idiomas",
@@ -370,6 +370,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Ir para as frases",
-    "noscript": "O NoBorder Talk precisa de JavaScript. Por favor, ative-o ou use a lista de frases para imprimir."
+    "noscript": "O NoBorder Talk precisa de JavaScript. Por favor, ative-o nas configurações do seu navegador.",
+    "langOffline": "Este idioma ainda não está salvo neste dispositivo. Conecte-se à internet uma vez para usá-lo.",
+    "tooLong": "Esta mensagem está cheia. Envie-a e depois comece uma nova."
   }
 }

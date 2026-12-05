@@ -319,7 +319,7 @@
     "noHistory": "Meddelanden som du skickar eller öppnar visas här, bara på den här enheten.",
     "listen": "Lyssna",
     "install": "Installera som app",
-    "offline": "Fungerar offline efter första besöket.",
+    "offline": "Efter första besöket fungerar det även offline på de språk du har använt.",
     "fill": "Fyll i alla fält.",
     "done": "Klar",
     "cancel": "Avbryt",
@@ -347,7 +347,7 @@
     "photoTip": "Tips: skicka bilder på färger, designer, kvitton och lådor i din chattapp.",
     "about": "Om appen",
     "download": "Ladda ner parlören",
-    "privacy": "Meddelanden lagras inte på någon server. De följer med i länken som du skickar.",
+    "privacy": "NoBorder Talk sparar ingen kopia av dina meddelanden. De följer med i länken som du skickar, via den chattapp du väljer.",
     "langMissing": "Den här meningen är inte översatt till det här språket än. Den engelska texten visas.",
     "print": "Skriv ut fraslistan",
     "swap": "Byt plats på språken",
@@ -359,6 +359,8 @@
     "email": "E-post",
     "sms": "Sms",
     "skip": "Hoppa till meningarna",
-    "noscript": "NoBorder Talk behöver JavaScript. Slå på det eller använd den utskrivbara fraslistan."
+    "noscript": "NoBorder Talk behöver JavaScript. Slå på det i webbläsarens inställningar.",
+    "langOffline": "Det här språket är inte sparat på den här enheten än. Anslut till internet en gång för att använda det.",
+    "tooLong": "Det här meddelandet är fullt. Skicka det och börja sedan på ett nytt."
   }
 }

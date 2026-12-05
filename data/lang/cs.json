@@ -341,7 +341,7 @@
     "noHistory": "Zprávy, které odešlete nebo otevřete, se zobrazí zde, pouze na tomto zařízení.",
     "listen": "Poslechnout",
     "install": "Nainstalovat jako aplikaci",
-    "offline": "Po první návštěvě funguje i offline.",
+    "offline": "Po první návštěvě funguje i offline v jazycích, které už byly použity.",
     "fill": "Vyplňte prosím všechna pole.",
     "done": "Hotovo",
     "cancel": "Zrušit",
@@ -369,7 +369,7 @@
     "photoTip": "Tip: fotografie barev, návrhů, účtenek a krabic posílejte ve své chatovací aplikaci.",
     "about": "O aplikaci",
     "download": "Stáhnout konverzační příručku",
-    "privacy": "Zprávy se neukládají na žádný server. Putují uvnitř odkazu, který odešlete.",
+    "privacy": "NoBorder Talk neuchovává žádnou kopii vašich zpráv. Putují uvnitř odkazu, který odešlete, přes chatovací aplikaci, kterou si vyberete.",
     "langMissing": "Tato věta zatím není přeložena do tohoto jazyka. Zobrazuje se anglický text.",
     "print": "Vytisknout seznam vět",
     "swap": "Prohodit jazyky",
@@ -381,6 +381,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Přejít k větám",
-    "noscript": "NoBorder Talk potřebuje JavaScript. Zapněte ho prosím, nebo použijte seznam vět k tisku."
+    "noscript": "NoBorder Talk potřebuje JavaScript. Zapněte ho prosím v nastavení prohlížeče.",
+    "langOffline": "Tento jazyk zatím není na tomto zařízení uložen. Chcete-li ho používat, připojte se jednou k internetu.",
+    "tooLong": "Tato zpráva je plná. Odešlete ji a pak začněte novou."
   }
 }

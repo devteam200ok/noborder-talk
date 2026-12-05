@@ -319,7 +319,7 @@
     "noHistory": "Beskeder, du sender eller åbner, vises her – kun på denne enhed.",
     "listen": "Lyt",
     "install": "Installér som app",
-    "offline": "Virker offline efter første besøg.",
+    "offline": "Efter første besøg virker det også offline på de sprog, du har brugt.",
     "fill": "Udfyld venligst alle felter.",
     "done": "Færdig",
     "cancel": "Annuller",
@@ -347,7 +347,7 @@
     "photoTip": "Tip: Send billeder af farver, designs, kvitteringer og kasser i din chatapp.",
     "about": "Om appen",
     "download": "Download parløren",
-    "privacy": "Beskeder gemmes ikke på nogen server. De ligger i selve linket, du sender.",
+    "privacy": "NoBorder Talk gemmer ingen kopi af dine beskeder. De rejser i det link, du sender, via den chatapp, du vælger.",
     "langMissing": "Denne sætning er ikke oversat til dette sprog endnu. Den engelske tekst vises.",
     "print": "Udskriv sætningslisten",
     "swap": "Byt om på sprogene",
@@ -359,6 +359,8 @@
     "email": "E-mail",
     "sms": "SMS",
     "skip": "Gå til sætningerne",
-    "noscript": "NoBorder Talk kræver JavaScript. Slå det venligst til, eller brug den udskrivbare sætningsliste."
+    "noscript": "NoBorder Talk kræver JavaScript. Slå det venligst til i din browsers indstillinger.",
+    "langOffline": "Dette sprog er ikke gemt på denne enhed endnu. Opret forbindelse til internettet én gang for at bruge det.",
+    "tooLong": "Denne besked er fuld. Send den, og start så en ny."
   }
 }

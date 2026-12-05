@@ -1,6 +1,6 @@
 {
   "name": "noborder-talk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Trade messages in 52 languages without typing or machine translation: pick a sentence, fill in the numbers, send it in any chat app.",
   "license": "MIT",
   "type": "module",
